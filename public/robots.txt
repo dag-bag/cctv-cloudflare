@@ -1,0 +1,14 @@
+# *
+User-agent: *
+Allow: /
+
+# *
+User-agent: *
+Disallow: /api/
+Disallow: /admin/
+
+# Host
+Host: https://www.camharbor.in
+
+# Sitemaps
+Sitemap: https://www.camharbor.in/sitemap.xml
