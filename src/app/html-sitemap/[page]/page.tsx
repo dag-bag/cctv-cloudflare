@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CITIES, LOCALITIES, SERVICES, createSlug, generateQuerySlugs } from '../../lib/seo-data';
+import { CITIES, LOCALITIES, SERVICES, createSlug, generateQuerySlugs } from '../../../lib/seo-data';
 import styles from '../../page.module.css';
 
 const ITEMS_PER_PAGE = 1000;
@@ -138,8 +138,9 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.camharbor.in/html-sitemap' },
 };
 
-export default function HtmlSitemapPage(props: { params: { page: string } }) {
-  const page = parseInt(props.params.page);
+export default async function HtmlSitemapPage({ params }: { params: Promise<{ page: string }> }) {
+  const { page: pageParam } = await params;
+  const page = parseInt(pageParam);
   
   if (isNaN(page) || page < 1) {
     notFound();
