@@ -15,7 +15,7 @@ export default function Header() {
           type="image/webp"
         />
 
-        {/* Desktop version */}
+        {/* Desktop version D */}
         <img
           src="/logo/desktop.webp"
           alt={BUSINESS_CONFIG.name}
