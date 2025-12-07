@@ -112,6 +112,22 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${outfit.variable}`}>
         <Header />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              'name': BUSINESS_CONFIG.name,
+              'url': 'https://www.camharbor.in',
+              'potentialAction': {
+                '@type': 'SearchAction',
+                'target': 'https://www.camharbor.in/html-sitemap?query={search_term_string}',
+                'query-input': 'required name=search_term_string'
+              }
+            }),
+          }}
+        />
         {children}
         <div className="globalStickySpacer" aria-hidden="true"></div>
         <Footer />
