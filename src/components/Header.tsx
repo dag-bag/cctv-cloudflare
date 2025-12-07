@@ -11,13 +11,13 @@ export default function Header() {
         {/* Mobile version */}
         <source
           media="(max-width: 768px)"
-          srcSet="/logo-icon.webp"
+          srcSet="/logo/mobile.webp"
           type="image/webp"
         />
 
         {/* Desktop version */}
         <img
-          src="/logo-full.webp"
+          src="/logo/desktop.webp"
           alt={BUSINESS_CONFIG.name}
           className={styles.logoImage}
           width="160"
