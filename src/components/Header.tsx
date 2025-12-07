@@ -7,10 +7,26 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo}>
-          <picture>
-            <source media="(max-width: 768px)" srcSet="/logo-icon.png" />
-            <img src="/logo-full.png" alt={BUSINESS_CONFIG.name} height={40} className={styles.logoImage} />
-          </picture>
+         <picture>
+        {/* Mobile version */}
+        <source
+          media="(max-width: 768px)"
+          srcSet="/logo-icon.webp"
+          type="image/webp"
+        />
+
+        {/* Desktop version */}
+        <img
+          src="/logo-full.webp"
+          alt={BUSINESS_CONFIG.name}
+          className={styles.logoImage}
+          width="160"
+          height="40"
+          decoding="async"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </picture>
         </Link>
         
         <nav className={styles.nav}>

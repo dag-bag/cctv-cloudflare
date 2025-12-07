@@ -62,6 +62,17 @@ export const metadata: Metadata = {
   verification: {
     google: "your-google-verification-code", // Add your Google Search Console verification code
   },
+  manifest: "/fav/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/fav/favicon.ico" },
+      { url: "/fav/favicon.svg", type: "image/svg+xml" },
+      { url: "/fav/favicon-96x96.png", sizes: "96x96" },
+      { url: "/fav/web-app-manifest-192x192.png", sizes: "192x192" },
+      { url: "/fav/web-app-manifest-512x512.png", sizes: "512x512" }
+    ],
+    apple: "/fav/apple-touch-icon.png"
+  }
 };
 
 import Header from "@/components/Header";
@@ -77,7 +88,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" media="(prefers-color-scheme: dark)" href="/fav/light/favicon.ico" />
+        <link rel="icon" media="(prefers-color-scheme: light)" href="/fav/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" href="/fav/light/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" media="(prefers-color-scheme: dark)" href="/fav/light/favicon-16x16.png" />
+        <link rel="apple-touch-icon" media="(prefers-color-scheme: dark)" href="/fav/light/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" media="(prefers-color-scheme: light)" href="/fav/apple-touch-icon.png" />
+        <link rel="manifest" media="(prefers-color-scheme: dark)" href="/fav/light/site.webmanifest" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#2a5298" />
         

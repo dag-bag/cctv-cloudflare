@@ -123,3 +123,16 @@
     height: 32px; /* Slightly smaller on mobile */
   }
 }
+
+.logoWrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.desktopLogo { display: inline; }
+.mobileLogo { display: none; }
+
+@media (max-width: 768px) {
+  .desktopLogo { display: none; }
+  .mobileLogo { display: inline; }
+}
