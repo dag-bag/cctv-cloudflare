@@ -174,7 +174,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords: `${service}, ${locality}, ${city}, Best ${service} in ${locality}, ${service} near me, CCTV installation ${city}, security camera ${locality}, ${service.toLowerCase()} price, professional ${service.toLowerCase()}`,
     alternates: {
-      canonical: `https://www.camharbor.in/services/${citySlug}/${localitySlug}/${serviceSlug}`,
+      canonical: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}/${localitySlug}`,
     },
     robots: {
       index: true,
@@ -190,7 +190,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "en_IN",
-      url: `https://www.camharbor.in/services/${citySlug}/${localitySlug}/${serviceSlug}`,
+      url: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}/${localitySlug}`,
       title,
       description,
       siteName: "CamHarbor",
@@ -245,7 +245,7 @@ export default async function HierarchicalServicePage({ params }: Props) {
     "@type": "LocalBusiness",
     name: `${service} in ${locality}, ${city}`,
     description: data.metaDescription,
-    url: `https://www.camharbor.in/services/${citySlug}/${localitySlug}/${serviceSlug}`,
+    url: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}/${localitySlug}`,
     areaServed: {
       "@type": "City",
       name: `${locality}, ${city}`,
@@ -328,20 +328,20 @@ export default async function HierarchicalServicePage({ params }: Props) {
       {
         "@type": "ListItem",
         position: 2,
-        name: city,
-        item: `https://www.camharbor.in/services/${citySlug}`,
+        name: service,
+        item: `https://www.camharbor.in/services/${serviceSlug}`,
       },
       {
         "@type": "ListItem",
         position: 3,
-        name: locality,
-        item: `https://www.camharbor.in/services/${citySlug}/${localitySlug}`,
+        name: city,
+        item: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}`,
       },
       {
         "@type": "ListItem",
         position: 4,
-        name: service,
-        item: `https://www.camharbor.in/services/${citySlug}/${localitySlug}/${serviceSlug}`,
+        name: locality,
+        item: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}/${localitySlug}`,
       },
     ],
   };
@@ -464,7 +464,11 @@ export default async function HierarchicalServicePage({ params }: Props) {
             Home
           </Link>{" "}
           &gt;{" "}
-          <Link href={`/services/${citySlug}`} className={styles.link}>
+          <Link href={`/services/${serviceSlug}`} className={styles.link}>
+            {service}
+          </Link>{" "}
+          &gt; {" "}
+          <Link href={`/services/${serviceSlug}/${citySlug}`} className={styles.link}>
             {city}
           </Link>{" "}
           &gt; <span className={styles.activeBreadcrumb}>{locality}</span>
@@ -677,9 +681,7 @@ export default async function HierarchicalServicePage({ params }: Props) {
             <ul className={styles.relatedList}>
               {SERVICES.slice(0, 5).map((s, i) => {
                 if (s === service) return null;
-                const slug = `/services/${createSlug(city)}/${createSlug(
-                  locality
-                )}/${createSlug(s)}`;
+                const slug = `/services/${createSlug(s)}/${citySlug}/${localitySlug}`;
                 return (
                   <li key={i}>
                     <Link href={slug} className={styles.relatedLink}>
@@ -696,9 +698,7 @@ export default async function HierarchicalServicePage({ params }: Props) {
             <h4 className={styles.relatedTitle}>Serving Nearby Areas</h4>
             <ul className={styles.relatedList}>
               {nearbyLocalities.map((loc, i) => {
-                const slug = `/services/${createSlug(city)}/${createSlug(
-                  loc
-                )}/${createSlug(service)}`;
+                const slug = `/services/${serviceSlug}/${citySlug}/${createSlug(loc)}`;
                 return (
                   <li key={i}>
                     <Link href={slug} className={styles.relatedLink}>

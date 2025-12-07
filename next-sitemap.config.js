@@ -258,6 +258,7 @@ module.exports = {
     const result = [];
 
     // Index pages
+    result.push({ loc: `/services`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
     result.push({ loc: `/brands`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
     result.push({ loc: `/repairs`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
     result.push({ loc: `/industries`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
@@ -279,15 +280,19 @@ module.exports = {
       result.push({ loc: `/industries/${indSlug}`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
     }
 
-    // 1. City Pages
+    // 1. Service Index Pages
+    for (const service of SERVICES) {
+      const serviceSlug = createSlug(service);
+      result.push({ loc: `/services/${serviceSlug}`, changefreq: 'weekly', priority: 0.85, lastmod: new Date().toISOString() });
+    }
+
+    // 2. City-level pages per service
     for (const city of CITIES) {
       const citySlug = createSlug(city);
-      result.push({
-        loc: `/services/${citySlug}`,
-        changefreq: 'weekly',
-        priority: 0.9,
-        lastmod: new Date().toISOString(),
-      });
+      for (const service of SERVICES) {
+        const serviceSlug = createSlug(service);
+        result.push({ loc: `/services/${serviceSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
+      }
 
       // Brand-city pages
       for (const brand of BRANDS) {
@@ -300,22 +305,14 @@ module.exports = {
         result.push({ loc: `/repairs/${issue}/${citySlug}`, changefreq: 'weekly', priority: 0.75, lastmod: new Date().toISOString() });
       }
 
-      // 2. Locality Pages
+      // 3. Locality Pages per service
       const localities = localitiesData[city] || [];
       for (const locality of localities) {
         const localitySlug = createSlug(locality);
-        result.push({
-          loc: `/services/${citySlug}/${localitySlug}`,
-          changefreq: 'weekly',
-          priority: 0.8,
-          lastmod: new Date().toISOString(),
-        });
-
-        // 3. Service Pages (City + Locality + Service)
         for (const service of SERVICES) {
           const serviceSlug = createSlug(service);
           result.push({
-            loc: `/services/${citySlug}/${localitySlug}/${serviceSlug}`,
+            loc: `/services/${serviceSlug}/${citySlug}/${localitySlug}`,
             changefreq: 'monthly',
             priority: 0.7,
             lastmod: new Date().toISOString(),

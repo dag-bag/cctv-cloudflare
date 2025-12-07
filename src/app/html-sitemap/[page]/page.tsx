@@ -21,6 +21,7 @@ function generateAllLinks() {
   ];
 
   // Top-level indexes
+  links.push({ url: '/services', label: 'Services', category: 'Index' });
   links.push({ url: '/brands', label: 'Brands', category: 'Index' });
   links.push({ url: '/repairs', label: 'Repairs', category: 'Index' });
   links.push({ url: '/industries', label: 'Industries', category: 'Index' });
@@ -43,10 +44,10 @@ function generateAllLinks() {
   // 1. Static & City Pages
   CITIES.forEach((city) => {
     const citySlug = createSlug(city);
-    links.push({
-      url: `/services/${citySlug}`,
-      label: `${city} Services`,
-      category: city
+    // Service-first city pages
+    SERVICES.forEach((service) => {
+      const serviceSlug = createSlug(service);
+      links.push({ url: `/services/${serviceSlug}/${citySlug}`, label: `${service} in ${city}`, category: city });
     });
 
     // Brand-city and repair-city pages
@@ -66,20 +67,17 @@ function generateAllLinks() {
     const localities = LOCALITIES[city] || [];
     localities.forEach((locality) => {
       const localitySlug = createSlug(locality);
-      links.push({
-        url: `/services/${citySlug}/${localitySlug}`,
-        label: `${locality}, ${city}`,
-        category: city
-      });
-
+      // Service-first locality pages for each service
       SERVICES.forEach((service) => {
         const serviceSlug = createSlug(service);
         links.push({
-          url: `/services/${citySlug}/${localitySlug}/${serviceSlug}`,
+          url: `/services/${serviceSlug}/${citySlug}/${localitySlug}`,
           label: `${service} in ${locality}`,
           category: city
         });
       });
+
+      // already added above in service-first loop
 
       BRANDS.forEach((brand) => {
         const brandSlug = createSlug(brand);

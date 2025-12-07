@@ -13,10 +13,11 @@ function getTotalLinks() {
   const REPAIR_ISSUES = ['camera-not-working','no-signal','blur-image','recording-issue','mobile-view-setup','dvr-hard-disk-replacement','password-reset','online-configuration','cable-repair','power-supply-repair'];
   const INDUSTRIES = ['Hospitals & Clinics','Schools & Colleges','Restaurants & Cafes','Retail Stores','Warehouses & Manufacturing','Offices & Corporate','Hotels & Guesthouses','Construction Sites','Event Venues & Auditoriums','Housing Societies','Smart Homes','Temples & Religious Places','Transport Hubs','Banks & ATMs','Gyms & Fitness Centers','Parking Lots','Car Dealerships','Co-Working Spaces','Fuel Stations & Petrol Pumps','Salons & Spas','Coaching Centers','Markets & Street Food','IT Parks & Tech Hubs','Wedding Halls & Banquets','Pharmacies & Medical Stores','Jewelry Stores','E-commerce Warehouses'];
   CITIES.forEach((city) => {
-    total++;
     const localities = LOCALITIES[city] || [];
+    // service-first: city pages for each service
+    total += SERVICES.length;
     localities.forEach(() => {
-      total++;
+      // service-first: each locality has one page per service
       total += SERVICES.length;
       total += BRANDS.length;
       total += REPAIR_ISSUES.length;
@@ -66,6 +67,20 @@ export default function HtmlSitemapIndex() {
             >
               Browse All Pages
             </h2>
+            <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
+              <Link href="/services" className={styles.button}>
+                Services Index
+              </Link>
+              <Link href="/brands" className={styles.button}>
+                Brands Index
+              </Link>
+              <Link href="/repairs" className={styles.button}>
+                Repairs Index
+              </Link>
+              <Link href="/industries" className={styles.button}>
+                Industries Index
+              </Link>
+            </div>
             <div 
               style={{ 
                 display: 'grid', 

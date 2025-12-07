@@ -51,7 +51,7 @@ export default function Header() {
           </div>
 
           <Link href="/" className={styles.navLink}>Home</Link>
-          <Link href="/services/delhi" className={styles.navLink}>Services</Link>
+          <Link href="/services" className={styles.navLink}>Services</Link>
           <Link href="/html-sitemap" className={styles.navLink}>Site Index</Link>
           <a href={`tel:${BUSINESS_CONFIG.phone}`} className={styles.ctaButton}>
             Call Now

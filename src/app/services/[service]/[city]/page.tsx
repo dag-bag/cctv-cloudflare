@@ -10,8 +10,8 @@ import styles from '../../../[slug]/page.module.css'; // Reusing styles
 
 type Props = {
   params: Promise<{
+    service: string;
     city: string;
-    locality: string;
   }>;
 };
 
@@ -21,55 +21,45 @@ function findOriginalFromSlug(slug: string, list: string[]): string | undefined 
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { city: citySlug, locality: localitySlug } = await params;
+  const { service: serviceSlug, city: citySlug } = await params;
   const city = findOriginalFromSlug(citySlug, CITIES);
-  
-  if (!city) {
-      return { title: 'City Not Found' };
+  const service = findOriginalFromSlug(serviceSlug, SERVICES);
+
+  if (!city || !service) {
+    return { title: 'Page Not Found' };
   }
 
-  const locality = findOriginalFromSlug(localitySlug, LOCALITIES[city] || []);
-
-  if (!locality) {
-    return {
-      title: 'Locality Not Found',
-    };
-  }
-
-  const title = `CCTV Installation in ${locality}, ${city}`;
-  const description = `Expert CCTV camera installation & security services in ${locality}, ${city}. Trusted by thousands. Affordable rates, certified technicians & 24/7 support. Call +91-87662-03976 now!`;
+  const title = `${service} in ${city} | Select Locality`;
+  const description = `Choose your locality for ${service.toLowerCase()} in ${city}. Certified technicians, fast service and transparent pricing.`;
 
   return {
     title,
     description,
-    keywords: [`CCTV installation ${locality}`, `CCTV repair ${locality}`, `security systems ${locality}`, `camera installation ${city}`, `best cctv camera ${locality}`, `cctv camera price ${locality}`],
+    keywords: [`${service} ${city}`, `${service} near me ${city}`, `best ${service.toLowerCase()} ${city}`],
     openGraph: {
       title,
       description,
       type: 'website',
-      url: `https://www.camharbor.in/services/${citySlug}/${localitySlug}`,
+      url: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}`,
       siteName: 'CamHarbor',
       locale: 'en_IN',
     },
     alternates: {
-      canonical: `https://www.camharbor.in/services/${citySlug}/${localitySlug}`,
+      canonical: `https://www.camharbor.in/services/${serviceSlug}/${citySlug}`,
     },
   };
 }
 
 export default async function LocalityPage({ params }: Props) {
-  const { city: citySlug, locality: localitySlug } = await params;
+  const { service: serviceSlug, city: citySlug } = await params;
   const city = findOriginalFromSlug(citySlug, CITIES);
+  const service = findOriginalFromSlug(serviceSlug, SERVICES);
 
-  if (!city) {
+  if (!city || !service) {
     notFound();
   }
 
-  const locality = findOriginalFromSlug(localitySlug, LOCALITIES[city] || []);
-
-  if (!locality) {
-    notFound();
-  }
+  const localities = LOCALITIES[city] || [];
 
   // Schema Markup
   const breadcrumbSchema = {
@@ -85,14 +75,14 @@ export default async function LocalityPage({ params }: Props) {
       {
         '@type': 'ListItem',
         'position': 2,
-        'name': city,
-        'item': `https://www.camharbor.in/services/${citySlug}`
+        'name': service,
+        'item': `https://www.camharbor.in/services/${serviceSlug}`
       },
       {
         '@type': 'ListItem',
         'position': 3,
-        'name': locality,
-        'item': `https://www.camharbor.in/services/${citySlug}/${localitySlug}`
+        'name': city,
+        'item': `https://www.camharbor.in/services/${serviceSlug}/${citySlug}`
       }
     ]
   };
@@ -100,11 +90,11 @@ export default async function LocalityPage({ params }: Props) {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    'itemListElement': SERVICES.map((service, index) => ({
+    'itemListElement': localities.map((locality, index) => ({
       '@type': 'ListItem',
       'position': index + 1,
-      'url': `https://www.camharbor.in/services/${citySlug}/${localitySlug}/${createSlug(service)}`,
-      'name': service
+      'url': `https://www.camharbor.in/services/${serviceSlug}/${citySlug}/${createSlug(locality)}`,
+      'name': locality
     }))
   };
 
@@ -113,7 +103,7 @@ export default async function LocalityPage({ params }: Props) {
     '@type': 'LocalBusiness',
     'name': 'CamHarbor',
     'telephone': '+91-8766203976',
-    'areaServed': { '@type': 'City', 'name': `${locality}, ${city}` },
+    'areaServed': { '@type': 'City', 'name': city },
     'priceRange': '₹₹',
     'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.9', 'reviewCount': '500' }
   };
@@ -130,7 +120,7 @@ export default async function LocalityPage({ params }: Props) {
         <div className={styles.heroBackground}>
           <Image
             src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=2070&auto=format&fit=crop"
-            alt={`CCTV Services in ${locality}, ${city}`}
+            alt={`${service} in ${city}`}
             fill
             priority
             sizes="100vw"
@@ -139,10 +129,10 @@ export default async function LocalityPage({ params }: Props) {
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>
-            Services in <span className={styles.highlight}>{locality}</span>, {city}
+            Select Locality for <span className={styles.highlight}>{service}</span> in {city}
           </h1>
           <p className={styles.subtitle}>
-            Expert security solutions for your home and business in {locality}.
+            Expert security solutions across {city}. Select your locality below.
           </p>
         </div>
       </header>
@@ -150,28 +140,28 @@ export default async function LocalityPage({ params }: Props) {
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <div className={styles.breadcrumbContent}>
           <Link href="/" className={styles.link} aria-label="Go to Home">Home</Link> &gt;{' '}
-          <Link href={`/services/${citySlug}`} className={styles.link} aria-label={`Explore services in ${city}`}>{city}</Link> &gt;{' '}
-          <span className={styles.activeBreadcrumb}>{locality}</span>
+          <Link href={`/services/${serviceSlug}`} className={styles.link} aria-label={`Explore ${service} services`}>{service}</Link> &gt;{' '}
+          <span className={styles.activeBreadcrumb}>{city}</span>
         </div>
       </nav>
 
       <main className={styles.main}>
         <div className={styles.contentSection} style={{ width: '100%' }}>
           <section>
-            <h2 className={styles.sectionTitle}>Available Services</h2>
+            <h2 className={styles.sectionTitle}>Localities in {city}</h2>
             <div className={styles.featuresGrid}>
-              {SERVICES.map((service, index) => {
-                const serviceSlug = createSlug(service);
+              {localities.map((locality, index) => {
+                const localitySlug = createSlug(locality);
                 return (
-                  <Link 
-                    key={index} 
-                    href={`/services/${citySlug}/${localitySlug}/${serviceSlug}`}
+                  <Link
+                    key={index}
+                    href={`/services/${serviceSlug}/${citySlug}/${localitySlug}`}
                     className={styles.featureCard}
-                    aria-label={`Explore ${service} in ${locality}, ${city}`}
+                    aria-label={`Open ${locality} for ${service} in ${city}`}
                     style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
                   >
-                    <span className={styles.checkIcon}>🛡️</span>
-                    <span className={styles.featureText}>{service}</span>
+                    <span className={styles.checkIcon}>📍</span>
+                    <span className={styles.featureText}>{locality}</span>
                   </Link>
                 );
               })}
@@ -180,11 +170,11 @@ export default async function LocalityPage({ params }: Props) {
 
           {/* Why Choose Us Section */}
           <section style={{ marginTop: '4rem' }}>
-            <h2 className={styles.sectionTitle}>Security Services in {locality}</h2>
+            <h2 className={styles.sectionTitle}>Security Services in {city}</h2>
             <div className={styles.featuresGrid}>
               <div className={styles.featureCard}>
                 <span className={styles.checkIcon}>⚡</span>
-                <span className={styles.featureText}>Quick Response in {locality}</span>
+                <span className={styles.featureText}>Quick Response in {city}</span>
               </div>
               <div className={styles.featureCard}>
                 <span className={styles.checkIcon}>👨‍🔧</span>
@@ -197,9 +187,9 @@ export default async function LocalityPage({ params }: Props) {
             </div>
             <div className={styles.text} style={{ marginTop: '2rem' }}>
               <p>
-                Residents and businesses in <strong>{locality}</strong> rely on CamHarbor for top-tier security installations. 
+                Residents and businesses in <strong>{city}</strong> rely on CamHarbor for top-tier security installations. 
                 From residential CCTV setups to complex commercial access control systems, we provide tailored solutions that meet your specific needs. 
-                Our local team in {city} ensures prompt service and ongoing support for all our clients in {locality}.
+                Our local teams ensure prompt service and ongoing support across the city.
               </p>
             </div>
           </section>
@@ -208,15 +198,14 @@ export default async function LocalityPage({ params }: Props) {
       <section style={{ marginTop: '4rem' }}>
         <h2 className={styles.sectionTitle}>Nearby Localities in {city}</h2>
         <div className={styles.featuresGrid}>
-          {(LOCALITIES[city] || [])
-            .filter(l => l !== locality)
+          {(localities || [])
             .slice(0, 12)
             .map((l, i) => (
               <Link
                 key={i}
-                href={`/services/${citySlug}/${createSlug(l)}`}
+                href={`/services/${serviceSlug}/${citySlug}/${createSlug(l)}`}
                 className={styles.featureCard}
-                aria-label={`Explore services in ${l}, ${city}`}
+                aria-label={`Explore ${service} in ${l}, ${city}`}
                 style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
               >
                 <span className={styles.checkIcon}>📍</span>

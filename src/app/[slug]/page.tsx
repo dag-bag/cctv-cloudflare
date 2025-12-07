@@ -113,7 +113,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city, locality, service } = flatParsed;
   return {
     title: `Redirecting to ${service} in ${locality}...`,
-    alternates: { canonical: `/services/${createSlug(city)}/${createSlug(locality)}/${createSlug(service)}` },
+    alternates: { canonical: `/services/${createSlug(service)}/${createSlug(city)}/${createSlug(locality)}` },
   };
 }
 
@@ -173,7 +173,7 @@ export default async function SlugPage({ params }: Props) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.camharbor.in/" },
-        { "@type": "ListItem", position: 2, name: city, item: `https://www.camharbor.in/services/${citySlug}` },
+        { "@type": "ListItem", position: 2, name: city, item: `https://www.camharbor.in/services/${createSlug(service)}/${citySlug}` },
         { "@type": "ListItem", position: 3, name: locality, item: `https://www.camharbor.in/${slug}` }
       ]
     });
@@ -205,7 +205,7 @@ export default async function SlugPage({ params }: Props) {
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
           <div className={styles.breadcrumbContent}>
             <Link href="/" className={styles.link}>Home</Link> &gt;{" "}
-            <Link href={`/services/${citySlug}`} className={styles.link}>{city}</Link> &gt;{" "}
+            <Link href={`/services/${createSlug(service)}/${citySlug}`} className={styles.link}>{city}</Link> &gt;{" "}
             <span className={styles.activeBreadcrumb}>{locality}</span>
           </div>
         </nav>
@@ -364,5 +364,5 @@ export default async function SlugPage({ params }: Props) {
   if (!flatParsed) notFound();
 
   const { city, locality, service } = flatParsed;
-  permanentRedirect(`/services/${createSlug(city)}/${createSlug(locality)}/${createSlug(service)}`);
+  permanentRedirect(`/services/${createSlug(service)}/${createSlug(city)}/${createSlug(locality)}`);
 }

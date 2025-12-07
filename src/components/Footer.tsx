@@ -22,7 +22,7 @@ export default function Footer() {
             <h3>Quick Links</h3>
             <ul className={styles.linkList}>
               <li><Link href="/" className={styles.link}>Home</Link></li>
-              <li><Link href="/services/delhi" className={styles.link}>Services</Link></li>
+              <li><Link href="/services" className={styles.link}>Services</Link></li>
               <li><Link href="/html-sitemap" className={styles.link}>Site Index</Link></li>
               <li><Link href="/privacy-policy" className={styles.link}>Privacy Policy</Link></li>
             </ul>

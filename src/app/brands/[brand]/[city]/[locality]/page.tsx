@@ -8,7 +8,7 @@ import styles from '../../../../[slug]/page.module.css';
 // export const revalidate = false;
 
 type Props = {
-  params: Promise<{ brand: string; city: string; locality: string }>
+  params: Promise<{ brand: string; city: string; locality: string }>;
 };
 
 function findOriginalFromSlug(slug: string, list: string[]): string | undefined {
@@ -39,7 +39,7 @@ export default async function BrandPage({ params }: Props) {
     '@type': 'BreadcrumbList',
     'itemListElement': [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.camharbor.in' },
-      { '@type': 'ListItem', position: 2, name: city, item: `https://www.camharbor.in/services/${citySlug}` },
+      { '@type': 'ListItem', position: 2, name: city, item: `https://www.camharbor.in/services/cctv-camera-installation/${citySlug}` },
       { '@type': 'ListItem', position: 3, name: `${brand} in ${locality}`, item: `https://www.camharbor.in/brands/${brand}/${citySlug}/${localitySlug}` }
     ]
   };
@@ -73,7 +73,7 @@ export default async function BrandPage({ params }: Props) {
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <div className={styles.breadcrumbContent}>
           <Link href="/" className={styles.link}>Home</Link> &gt;{' '}
-          <Link href={`/services/${citySlug}`} className={styles.link}>{city}</Link> &gt;{' '}
+          <Link href={`/services/cctv-camera-installation/${citySlug}`} className={styles.link}>{city}</Link> &gt;{' '}
           <span className={styles.activeBreadcrumb}>{brand} in {locality}</span>
         </div>
       </nav>
@@ -83,7 +83,7 @@ export default async function BrandPage({ params }: Props) {
             <h2 className={styles.sectionTitle}>Popular {brand} Services</h2>
             <div className={styles.featuresGrid}>
               {SERVICES.slice(0,6).map((s, i) => (
-                <Link key={i} href={`/services/${citySlug}/${localitySlug}/${createSlug(s)}`} className={styles.featureCard}>
+                <Link key={i} href={`/services/${createSlug(s)}/${citySlug}/${localitySlug}`} className={styles.featureCard}>
                   <span className={styles.checkIcon}>🎥</span>
                   <span className={styles.featureText}>{s}</span>
                 </Link>
