@@ -671,7 +671,7 @@ export default async function HierarchicalServicePage({ params }: Props) {
 
         {/* Right Column: Booking Form / CTA */}
         <aside className={styles.sidebar}>
-          <BookingForm defaultService={service} />
+          <BookingForm defaultService={service} city={city} locality={locality} />
 
           {/* Related Services */}
           <div className={styles.relatedServices}>
