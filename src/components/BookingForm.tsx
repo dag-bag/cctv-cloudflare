@@ -5,13 +5,17 @@ import styles from '../app/page.module.css';
 
 type Props = {
   defaultService: string;
+  city?: string;
+  locality?: string;
 };
 
-export default function BookingForm({ defaultService }: Props) {
+export default function BookingForm({ defaultService, city, locality }: Props) {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     service: defaultService,
+    city: city || '',
+    locality: locality || '',
   });
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -40,7 +44,7 @@ export default function BookingForm({ defaultService }: Props) {
  const data = { success: true };
         if (data.success) {
           setIsSubmitted(true);
-          setFormData({ name: '', phone: '', service: defaultService });
+          setFormData({ name: '', phone: '', service: defaultService, city: city || '', locality: locality || '' });
           setTimeout(() => setIsSubmitted(false), 5000);
         } else {
           alert('Failed to send request. Please try again.');
@@ -95,9 +99,20 @@ export default function BookingForm({ defaultService }: Props) {
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
             >
               <option value={defaultService}>{defaultService}</option>
+              <option value="CCTV Repair">CCTV Repair</option>
+              <option value="Mobile View Setup">Mobile View Setup</option>
+              <option value="DVR/NVR Configuration">DVR/NVR Configuration</option>
+              <option value="Access Control System">Access Control System</option>
+              <option value="Video Door Phone Installation">Video Door Phone Installation</option>
               <option value="other">Other Service</option>
             </select>
           </div>
+          {city && (
+            <input type="hidden" name="city" value={city} />
+          )}
+          {locality && (
+            <input type="hidden" name="locality" value={locality} />
+          )}
           <button 
             type="submit" 
             className={styles.submitButton}
