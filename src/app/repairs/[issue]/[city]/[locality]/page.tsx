@@ -60,7 +60,8 @@ export default async function RepairPage({ params }: Props) {
     'name': `${issue.replace(/-/g,' ')} Repair`,
     'provider': { '@type': 'LocalBusiness', 'name': 'CamHarbor' },
     'areaServed': { '@type': 'Place', 'name': `${locality}, ${city}` },
-    'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.7', 'reviewCount': '340' }
+    'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.7', 'reviewCount': '340' },
+    'offers': { '@type': 'AggregateOffer', 'priceCurrency': 'INR', 'lowPrice': 499, 'highPrice': 4999, 'offerCount': 3 }
   };
 
   return (

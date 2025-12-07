@@ -3,6 +3,8 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CITIES, LOCALITIES, SERVICES, createSlug } from '@/lib/seo-data';
+import { generateBrandContent } from '@/lib/content-generator';
+import BookingForm from '../../../../../components/BookingFormClient';
 import styles from '../../../../[slug]/page.module.css';
 // export const dynamic = 'force-static';
 // export const revalidate = false;
@@ -34,6 +36,8 @@ export default async function BrandPage({ params }: Props) {
   const city = findOriginalFromSlug(citySlug, CITIES) || citySlug;
   const locality = findOriginalFromSlug(localitySlug, LOCALITIES[city] || []) || localitySlug;
 
+  const brandContent = generateBrandContent('CCTV Camera Installation', locality, city, brand);
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -51,9 +55,42 @@ export default async function BrandPage({ params }: Props) {
     'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.9', 'reviewCount': '500' }
   };
 
+  const serviceSchema = {
+    '@context': 'https://schema.org', '@type': 'Service',
+    'name': `${brand} Installation`,
+    'provider': { '@type': 'LocalBusiness', 'name': 'CamHarbor' },
+    'areaServed': { '@type': 'Place', 'name': `${locality}, ${city}` },
+    'offers': {
+      '@type': 'AggregateOffer',
+      'priceCurrency': 'INR',
+      'lowPrice': 1999,
+      'highPrice': 15999,
+      'offerCount': 4
+    }
+  };
+
+  const productSchema = {
+    '@context': 'https://schema.org', '@type': 'Product',
+    'name': `${brand} CCTV Packages`,
+    'brand': { '@type': 'Brand', 'name': brand },
+    'offers': [
+      { '@type': 'Offer', 'name': '2 Camera Package', 'price': '8999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
+      { '@type': 'Offer', 'name': '4 Camera Package', 'price': '14999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
+      { '@type': 'Offer', 'name': '8 Camera Package', 'price': '29999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
+      { '@type': 'Offer', 'name': 'NVR/DVR Configuration', 'price': '1999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' }
+    ]
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    'mainEntity': brandContent.faqAdditions.map((f) => ({
+      '@type': 'Question', 'name': f.question, 'acceptedAnswer': { '@type': 'Answer', 'text': f.answer }
+    }))
+  };
+
   return (
     <div className={styles.container}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, localBusinessSchema]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, localBusinessSchema, serviceSchema, productSchema, faqSchema]) }} />
       <header className={styles.hero}>
         <div className={styles.heroBackground}>
           <Image
@@ -102,20 +139,37 @@ export default async function BrandPage({ params }: Props) {
               <div className={styles.featureCard}><span className={styles.checkIcon}>🛡️</span><span className={styles.featureText}>Warranty and After-Sales Support</span></div>
             </div>
           </section>
-
           <section style={{ marginTop: '4rem' }}>
             <h2 className={styles.sectionTitle}>{brand} FAQs</h2>
             <div className={styles.faqGrid}>
-              {[
-                { q: `Do you provide original ${brand} products?`, a: 'Yes, we supply and install only genuine products with manufacturer warranty.' },
-                { q: 'Can I upgrade my DVR/NVR later?', a: 'Yes, we design scalable systems; you can add cameras or upgrade the recorder anytime.' },
-                { q: 'Do you set up mobile view?', a: 'We configure secure remote viewing on Android/iOS along with user training.' },
-              ].map((f, i) => (
+              {brandContent.faqAdditions.map((f, i) => (
                 <div key={i} className={styles.faqItem}>
-                  <h3>{f.q}</h3>
-                  <p>{f.a}</p>
+                  <h3>{f.question}</h3>
+                  <p>{f.answer}</p>
                 </div>
               ))}
+            </div>
+          </section>
+          <section style={{ marginTop: '4rem' }}>
+            <h2 className={styles.sectionTitle}>Popular {brand} Packages</h2>
+            <div className={styles.featuresGrid}>
+              {[
+                { t: '2 Camera Package', p: '₹8,999' },
+                { t: '4 Camera Package', p: '₹14,999' },
+                { t: '8 Camera Package', p: '₹29,999' },
+                { t: 'NVR/DVR Configuration', p: '₹1,999' }
+              ].map((pkg, i) => (
+                <div key={i} className={styles.featureCard}>
+                  <span className={styles.checkIcon}>🛡️</span>
+                  <span className={styles.featureText}>{pkg.t} — {pkg.p}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section style={{ marginTop: '4rem' }}>
+            <h2 className={styles.sectionTitle}>Book {brand} Installation</h2>
+            <div className={styles.sidebar}>
+              <BookingForm defaultService={`${brand} Installation`} city={city} locality={locality} />
             </div>
           </section>
         </div>

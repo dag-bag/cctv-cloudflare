@@ -371,6 +371,9 @@ export default async function HierarchicalServicePage({ params }: Props) {
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
+      lowPrice: 1999,
+      highPrice: 100000,
+      offerCount: 4,
       availability: "https://schema.org/InStock",
       seller: {
         "@type": "Organization",

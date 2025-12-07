@@ -128,6 +128,22 @@ export default function RootLayout({
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              'name': BUSINESS_CONFIG.name,
+              'url': 'https://www.camharbor.in',
+              'logo': 'https://www.camharbor.in/fav/favicon-96x96.png',
+              'contactPoint': [
+                { '@type': 'ContactPoint', 'telephone': '+91-8766203976', 'contactType': 'customer support', 'areaServed': 'IN', 'availableLanguage': ['en','hi'] },
+                { '@type': 'ContactPoint', 'telephone': 'https://wa.me/918766203976', 'contactType': 'customer support', 'areaServed': 'IN', 'availableLanguage': ['en','hi'] }
+              ]
+            })
+          }}
+        />
         {children}
         <div className="globalStickySpacer" aria-hidden="true"></div>
         <Footer />
