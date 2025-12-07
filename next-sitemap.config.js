@@ -9,7 +9,8 @@ const CITIES = [
   'Noida',
   'Greater Noida',
   'Ghaziabad',
-  'Faridabad'
+  'Faridabad',
+  'Kurnool'
 ];
 
  const SERVICES = [

@@ -4,7 +4,8 @@ export const CITIES = [
   'Noida',
   'Greater Noida',
   'Ghaziabad',
-  'Faridabad'
+  'Faridabad',
+  'Kurnool'
 ];
 
 import localitiesData from '../data/localities.json';
