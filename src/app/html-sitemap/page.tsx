@@ -71,6 +71,9 @@ export default function HtmlSitemapIndex() {
               <Link href="/services" className={styles.button}>
                 Services Index
               </Link>
+              <Link href="/security" className={styles.button}>
+                Security Index
+              </Link>
               <Link href="/brands" className={styles.button}>
                 Brands Index
               </Link>

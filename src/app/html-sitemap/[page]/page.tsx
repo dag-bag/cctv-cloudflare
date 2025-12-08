@@ -22,6 +22,7 @@ function generateAllLinks() {
 
   // Top-level indexes
   links.push({ url: '/services', label: 'Services', category: 'Index' });
+  links.push({ url: '/security', label: 'Security', category: 'Index' });
   links.push({ url: '/brands', label: 'Brands', category: 'Index' });
   links.push({ url: '/repairs', label: 'Repairs', category: 'Index' });
   links.push({ url: '/industries', label: 'Industries', category: 'Index' });
@@ -48,6 +49,8 @@ function generateAllLinks() {
     SERVICES.forEach((service) => {
       const serviceSlug = createSlug(service);
       links.push({ url: `/services/${serviceSlug}/${citySlug}`, label: `${service} in ${city}`, category: city });
+      // Security city pages
+      links.push({ url: `/security/${serviceSlug}/${citySlug}`, label: `${service} (Security) in ${city}`, category: city });
     });
 
     // Brand-city and repair-city pages
@@ -73,6 +76,12 @@ function generateAllLinks() {
         links.push({
           url: `/services/${serviceSlug}/${citySlug}/${localitySlug}`,
           label: `${service} in ${locality}`,
+          category: city
+        });
+        // Security locality pages for each service
+        links.push({
+          url: `/security/${serviceSlug}/${citySlug}/${localitySlug}`,
+          label: `${service} (Security) in ${locality}`,
           category: city
         });
       });
