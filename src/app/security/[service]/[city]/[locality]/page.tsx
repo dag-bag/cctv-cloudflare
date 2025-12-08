@@ -61,135 +61,115 @@ export default async function Page({ params }: Props) {
         </div>
       </nav>
       <main className={styles.main}>
-        <section>
-          <h2 className={styles.sectionTitle}>Why Install CCTV in {localityName}</h2>
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🕒</span><span className={styles.featureText}>24/7 monitoring and recording</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🚫</span><span className={styles.featureText}>Deterrence against break-ins</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>📱</span><span className={styles.featureText}>Secure mobile view access</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>💾</span><span className={styles.featureText}>Optimized DVR/NVR retention</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>💰</span><span className={styles.featureText}>Transparent pricing</span></div>
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Nearby Localities in {cityName}</h2>
-          <div className={styles.featuresGrid}>
-            {nearbyLocalities.map((loc) => (
-              <Link key={loc} href={`/security/${createSlug(serviceName)}/${createSlug(cityName)}/${createSlug(loc)}`} className={styles.featureCard}>
-                <span className={styles.checkIcon}>📍</span>
-                <span className={styles.featureText}>{loc}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Related Security Services</h2>
-          <div className={styles.featuresGrid}>
-            {relatedServices.map((s) => (
-              <Link key={s} href={`/security/${createSlug(s)}/${createSlug(cityName)}/${createSlug(localityName)}`} className={styles.featureCard}>
-                <span className={styles.checkIcon}>🛡️</span>
-                <span className={styles.featureText}>{s}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Compatible Brands</h2>
-          <div className={styles.featuresGrid}>
-            {popularBrands.map((b) => (
-              <Link key={b} href={`/brands/${createSlug(b)}/${createSlug(cityName)}/${createSlug(localityName)}`} className={styles.featureCard}>
-                <span className={styles.checkIcon}>🏷️</span>
-                <span className={styles.featureText}>{b}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Case Study: {localityName}</h2>
-          <div className={styles.text}>
-            <p>For a small business in {localityName}, we designed a layout with two IP cameras covering entry and high-value shelves, routed cabling through concealed paths, and configured motion recording to reduce storage usage. The owner now views footage securely on mobile while the system records 24/7.</p>
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Maintenance Plans</h2>
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🧹</span><span className={styles.featureText}>Quarterly health check</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🔄</span><span className={styles.featureText}>Firmware updates</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🧪</span><span className={styles.featureText}>Recording retention audit</span></div>
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Safety Standards</h2>
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🛡️</span><span className={styles.featureText}>ISI-marked cables</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>👨‍🔧</span><span className={styles.featureText}>Certified technicians</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>⚡</span><span className={styles.featureText}>Shock-proof earthing</span></div>
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Technical Features</h2>
-          <div className={styles.featuresGrid}>
-            {vocab.map((term) => (
-              <div key={term} className={styles.featureCard}>
-                <span className={styles.checkIcon}>🎥</span>
-                <span className={styles.featureText}>{term}</span>
+        <div className={styles.contentSection}>
+          <section>
+            <h2 className={styles.sectionTitle}>Why Install CCTV in {localityName}</h2>
+            <div className={styles.featuresGrid}>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>🕒</span><span className={styles.featureText}>24/7 monitoring and recording</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>🚫</span><span className={styles.featureText}>Deterrence against break-ins</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>📱</span><span className={styles.featureText}>Secure mobile view access</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>💾</span><span className={styles.featureText}>Optimized DVR/NVR retention</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>💰</span><span className={styles.featureText}>Transparent pricing</span></div>
+            </div>
+          </section>
+          <section style={{ marginTop: '3rem' }}>
+            <h2 className={styles.sectionTitle}>Safety Standards</h2>
+            <div className={styles.featuresGrid}>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>🛡️</span><span className={styles.featureText}>ISI-marked cables</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>👨‍🔧</span><span className={styles.featureText}>Certified technicians</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>⚡</span><span className={styles.featureText}>Shock-proof earthing</span></div>
+            </div>
+          </section>
+          <section style={{ marginTop: '3rem' }}>
+            <h2 className={styles.sectionTitle}>Technical Features</h2>
+            <div className={styles.featuresGrid}>
+              {vocab.map((term) => (
+                <div key={term} className={styles.featureCard}>
+                  <span className={styles.checkIcon}>🎥</span>
+                  <span className={styles.featureText}>{term}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section style={{ marginTop: '3rem' }}>
+            <h2 className={styles.sectionTitle}>Installation Process</h2>
+            <div className={styles.featuresGrid}>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>📍</span><span className={styles.featureText}>On-site survey</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>🧰</span><span className={styles.featureText}>Layout and cabling</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>🔧</span><span className={styles.featureText}>Mounting and configuration</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>📲</span><span className={styles.featureText}>Mobile view setup</span></div>
+              <div className={styles.featureCard}><span className={styles.checkIcon}>✅</span><span className={styles.featureText}>Testing and handover</span></div>
+            </div>
+          </section>
+          <section style={{ marginTop: '3rem' }}>
+            <h2 className={styles.sectionTitle}>Packages</h2>
+            <div className={styles.featuresGrid}>
+              {pricing.map(([t, p]) => (
+                <div key={t} className={styles.featureCard}>
+                  <span className={styles.checkIcon}>🛡️</span>
+                  <span className={styles.featureText}>{t} — {p}</span>
+                </div>
+              ))}
+            </div>
+            <div className={styles.text} style={{ marginTop: '1rem' }}>
+              <p>Exact quote depends on camera count, cable length, recorder type and power backup. Request a callback for a free estimate.</p>
+            </div>
+          </section>
+          <section style={{ marginTop: '3rem' }}>
+            <h2 className={styles.sectionTitle}>Pricing & Estimates</h2>
+            <div className={styles.pricingSection}>
+              <div className={styles.pricingTable}>
+                {pricing.map(([t, p]) => (
+                  <div key={t} className={styles.pricingRow}>
+                    <span className={styles.pricingItem}>{t}</span>
+                    <span className={styles.pricingItem}>{p}</span>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+          </section>
+          <section className={styles.faqSection}>
+            <h2 className={styles.sectionTitle}>Local FAQ</h2>
+            <div className={styles.faqGrid}>
+              <div className={styles.faqItem}><h3>How fast can you reach {localityName}?</h3><p>Typical arrival time is 60–90 minutes depending on slot availability.</p></div>
+              <div className={styles.faqItem}><h3>Do you offer a warranty on {serviceName}?</h3><p>Yes. Warranty coverage is provided on installation and equipment as applicable.</p></div>
+              <div className={styles.faqItem}><h3>Will CCTV work during power cuts?</h3><p>With proper power supply and battery backup, recording continues during outages.</p></div>
+            </div>
+          </section>
+          <section style={{ marginTop: '3rem' }}>
+            <h2 className={styles.sectionTitle}>Case Study: {localityName}</h2>
+            <div className={styles.text}>
+              <p>For a small business in {localityName}, we designed a layout with two IP cameras covering entry and high-value shelves, routed cabling through concealed paths, and configured motion recording to reduce storage usage. The owner now views footage securely on mobile while the system records 24/7.</p>
+            </div>
+          </section>
+        </div>
+        <aside className={styles.sidebar}>
+          <BookingForm defaultService={serviceName} city={cityName} locality={localityName} />
+          <div className={styles.relatedServices}>
+            <h4 className={styles.relatedTitle}>Nearby Localities</h4>
+            <ul className={styles.relatedList}>
+              {nearbyLocalities.map((loc) => (
+                <li key={loc}><Link href={`/security/${createSlug(serviceName)}/${createSlug(cityName)}/${createSlug(loc)}`} className={styles.relatedLink}>{loc}</Link></li>
+              ))}
+            </ul>
           </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Installation Process</h2>
-          <div className={styles.featuresGrid}>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>📍</span><span className={styles.featureText}>On-site survey</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🧰</span><span className={styles.featureText}>Layout and cabling</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>🔧</span><span className={styles.featureText}>Mounting and configuration</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>📲</span><span className={styles.featureText}>Mobile view setup</span></div>
-            <div className={styles.featureCard}><span className={styles.checkIcon}>✅</span><span className={styles.featureText}>Testing and handover</span></div>
+          <div className={styles.relatedServices}>
+            <h4 className={styles.relatedTitle}>Related Services</h4>
+            <ul className={styles.relatedList}>
+              {relatedServices.map((s) => (
+                <li key={s}><Link href={`/security/${createSlug(s)}/${createSlug(cityName)}/${createSlug(localityName)}`} className={styles.relatedLink}>{s}</Link></li>
+              ))}
+            </ul>
           </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Packages</h2>
-          <div className={styles.featuresGrid}>
-            {pricing.map(([t, p]) => (
-              <div key={t} className={styles.featureCard}>
-                <span className={styles.checkIcon}>🛡️</span>
-                <span className={styles.featureText}>{t} — {p}</span>
-              </div>
-            ))}
+          <div className={styles.relatedServices}>
+            <h4 className={styles.relatedTitle}>Compatible Brands</h4>
+            <ul className={styles.relatedList}>
+              {popularBrands.map((b) => (
+                <li key={b}><Link href={`/brands/${createSlug(b)}/${createSlug(cityName)}/${createSlug(localityName)}`} className={styles.relatedLink}>{b}</Link></li>
+              ))}
+            </ul>
           </div>
-          <div className={styles.text} style={{ marginTop: '1rem' }}>
-            <p>Exact quote depends on camera count, cable length, recorder type and power backup. Request a callback for a free estimate.</p>
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Pricing & Estimates</h2>
-          <table>
-            <thead>
-              <tr><th>Service Type</th><th>Estimated Cost in {cityName}</th></tr>
-            </thead>
-            <tbody>
-              {pricing.map(([t, p]) => (<tr key={t}><td>{t}</td><td>{p}</td></tr>))}
-            </tbody>
-          </table>
-        </section>
-        <section className={styles.faqSection}>
-          <h2 className={styles.sectionTitle}>Local FAQ</h2>
-          <div className={styles.faqGrid}>
-            <div className={styles.faqItem}><h3>How fast can you reach {localityName}?</h3><p>Typical arrival time is 60–90 minutes depending on slot availability.</p></div>
-            <div className={styles.faqItem}><h3>Do you offer a warranty on {serviceName}?</h3><p>Yes. Warranty coverage is provided on installation and equipment as applicable.</p></div>
-            <div className={styles.faqItem}><h3>Will CCTV work during power cuts?</h3><p>With proper power supply and battery backup, recording continues during outages.</p></div>
-          </div>
-        </section>
-        <section style={{ marginTop: '3rem' }}>
-          <h2 className={styles.sectionTitle}>Request a Callback</h2>
-          <div className={styles.sidebar}>
-            <BookingForm defaultService={serviceName} city={cityName} locality={localityName} />
-          </div>
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-            <a href="tel:+918766203976" className={styles.ctaButton}>Call Now</a>
-            <a href="https://wa.me/918766203976" className={styles.ctaButton} style={{ background: '#10b981' }}>Chat on WhatsApp</a>
-          </div>
-        </section>
+        </aside>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

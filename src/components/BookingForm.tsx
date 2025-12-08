@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import styles from '../app/page.module.css';
+import styles from '../app/[slug]/page.module.css';
 
 type Props = {
   defaultService: string;
@@ -122,6 +122,10 @@ export default function BookingForm({ defaultService, city, locality }: Props) {
           </button>
         </form>
       )}
+      <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1rem', flexWrap: 'wrap' }}>
+        <a href="tel:+918766203976" className={styles.ctaButton}>Call</a>
+        <a href="https://wa.me/918766203976" className={styles.ctaButton} style={{ background: '#10b981' }}>WhatsApp</a>
+      </div>
       <p className={styles.secureText}>
         No spam. Your data is secure.
       </p>
