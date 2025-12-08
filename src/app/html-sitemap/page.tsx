@@ -12,18 +12,39 @@ function getTotalLinks() {
   const BRANDS = ['Hikvision','CP Plus','Dahua','Honeywell','Bosch','Panasonic','Godrej','Samsung','Sony','Tiandy','Uniview','Ezviz'];
   const REPAIR_ISSUES = ['camera-not-working','no-signal','blur-image','recording-issue','mobile-view-setup','dvr-hard-disk-replacement','password-reset','online-configuration','cable-repair','power-supply-repair'];
   const INDUSTRIES = ['Hospitals & Clinics','Schools & Colleges','Restaurants & Cafes','Retail Stores','Warehouses & Manufacturing','Offices & Corporate','Hotels & Guesthouses','Construction Sites','Event Venues & Auditoriums','Housing Societies','Smart Homes','Temples & Religious Places','Transport Hubs','Banks & ATMs','Gyms & Fitness Centers','Parking Lots','Car Dealerships','Co-Working Spaces','Fuel Stations & Petrol Pumps','Salons & Spas','Coaching Centers','Markets & Street Food','IT Parks & Tech Hubs','Wedding Halls & Banquets','Pharmacies & Medical Stores','Jewelry Stores','E-commerce Warehouses'];
+
+  // Top-level indexes
+  total += 5; // /services, /security, /brands, /repairs, /industries
+  // Service index pages (both families)
+  total += SERVICES.length; // /services/[service]
+  total += SERVICES.length; // /security/[service]
+  // Brand/repair/industry index pages
+  total += BRANDS.length;
+  total += REPAIR_ISSUES.length;
+  total += INDUSTRIES.length;
+
   CITIES.forEach((city) => {
     const localities = LOCALITIES[city] || [];
-    // service-first: city pages for each service
-    total += SERVICES.length;
+    // City pages per service for both routes
+    total += SERVICES.length; // /services/[service]/[city]
+    total += SERVICES.length; // /security/[service]/[city]
+    // Brand/repair/industry city pages
+    total += BRANDS.length;
+    total += REPAIR_ISSUES.length;
+    total += INDUSTRIES.length;
+
     localities.forEach(() => {
-      // service-first: each locality has one page per service
-      total += SERVICES.length;
+      // Locality pages per service for both routes
+      total += SERVICES.length; // /services/[service]/[city]/[locality]
+      total += SERVICES.length; // /security/[service]/[city]/[locality]
+      // Brand/repair/industry locality pages
       total += BRANDS.length;
       total += REPAIR_ISSUES.length;
       total += INDUSTRIES.length;
     });
   });
+
+  // Hyphen-based SEO query slugs
   total += generateQuerySlugs().length;
   return total;
 }

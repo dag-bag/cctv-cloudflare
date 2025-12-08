@@ -310,6 +310,12 @@ module.exports = {
         result.push({ loc: `/repairs/${issue}/${citySlug}`, changefreq: 'weekly', priority: 0.75, lastmod: new Date().toISOString() });
       }
 
+      // Industry-city pages
+      for (const ind of INDUSTRIES) {
+        const indSlug = createSlug(ind);
+        result.push({ loc: `/industries/${indSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.75, lastmod: new Date().toISOString() });
+      }
+
       // 3. Locality Pages per service
       const localities = localitiesData[city] || [];
       for (const locality of localities) {

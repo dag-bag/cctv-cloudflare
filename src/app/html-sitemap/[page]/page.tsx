@@ -27,6 +27,13 @@ function generateAllLinks() {
   links.push({ url: '/repairs', label: 'Repairs', category: 'Index' });
   links.push({ url: '/industries', label: 'Industries', category: 'Index' });
 
+  // Service index pages (both route families)
+  SERVICES.forEach((service) => {
+    const serviceSlug = createSlug(service);
+    links.push({ url: `/services/${serviceSlug}`, label: `${service} (Cities)`, category: 'Services' });
+    links.push({ url: `/security/${serviceSlug}`, label: `${service} (Cities)`, category: 'Security' });
+  });
+
   // Brand and repair issue index pages
   BRANDS.forEach((brand) => {
     const brandSlug = createSlug(brand);
