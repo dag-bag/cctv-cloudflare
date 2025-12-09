@@ -233,7 +233,7 @@ export default function Home() {
                 return (
                   <Link
                     key={city}
-                    href={`/services/cctv-camera-installation/${citySlug}`}
+                    href={`/services/${citySlug}`}
                     className={styles.locationCard}
                   >
                     <div className={styles.locationIcon}>📍</div>

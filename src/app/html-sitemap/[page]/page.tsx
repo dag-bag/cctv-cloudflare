@@ -27,10 +27,8 @@ function generateAllLinks() {
   links.push({ url: '/repairs', label: 'Repairs', category: 'Index' });
   links.push({ url: '/industries', label: 'Industries', category: 'Index' });
 
-  // Service index pages (both route families)
   SERVICES.forEach((service) => {
     const serviceSlug = createSlug(service);
-    links.push({ url: `/services/${serviceSlug}`, label: `${service} (Cities)`, category: 'Services' });
     links.push({ url: `/security/${serviceSlug}`, label: `${service} (Cities)`, category: 'Security' });
   });
 
@@ -52,11 +50,9 @@ function generateAllLinks() {
   // 1. Static & City Pages
   CITIES.forEach((city) => {
     const citySlug = createSlug(city);
-    // Service-first city pages
+    links.push({ url: `/services/${citySlug}`, label: `Services in ${city}`, category: city });
     SERVICES.forEach((service) => {
       const serviceSlug = createSlug(service);
-      links.push({ url: `/services/${serviceSlug}/${citySlug}`, label: `${service} in ${city}`, category: city });
-      // Security city pages
       links.push({ url: `/security/${serviceSlug}/${citySlug}`, label: `${service} (Security) in ${city}`, category: city });
     });
 
@@ -77,20 +73,11 @@ function generateAllLinks() {
     const localities = LOCALITIES[city] || [];
     localities.forEach((locality) => {
       const localitySlug = createSlug(locality);
-      // Service-first locality pages for each service
+      links.push({ url: `/services/${citySlug}/${localitySlug}`, label: `Services in ${locality}`, category: city });
       SERVICES.forEach((service) => {
         const serviceSlug = createSlug(service);
-        links.push({
-          url: `/services/${serviceSlug}/${citySlug}/${localitySlug}`,
-          label: `${service} in ${locality}`,
-          category: city
-        });
-        // Security locality pages for each service
-        links.push({
-          url: `/security/${serviceSlug}/${citySlug}/${localitySlug}`,
-          label: `${service} (Security) in ${locality}`,
-          category: city
-        });
+        links.push({ url: `/services/${citySlug}/${localitySlug}/${serviceSlug}`, label: `${service} in ${locality}`, category: city });
+        links.push({ url: `/security/${serviceSlug}/${citySlug}/${localitySlug}`, label: `${service} (Security) in ${locality}`, category: city });
       });
 
       // already added above in service-first loop

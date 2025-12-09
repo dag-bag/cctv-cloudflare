@@ -258,7 +258,7 @@ module.exports = {
     const result = [];
 
     // Index pages
-    result.push({ loc: `/services`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
+    
     result.push({ loc: `/security`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
     result.push({ loc: `/brands`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
     result.push({ loc: `/repairs`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
@@ -284,18 +284,15 @@ module.exports = {
     // 1. Service Index Pages
     for (const service of SERVICES) {
       const serviceSlug = createSlug(service);
-      result.push({ loc: `/services/${serviceSlug}`, changefreq: 'weekly', priority: 0.85, lastmod: new Date().toISOString() });
-      // Security service index
       result.push({ loc: `/security/${serviceSlug}`, changefreq: 'weekly', priority: 0.85, lastmod: new Date().toISOString() });
     }
 
     // 2. City-level pages per service
     for (const city of CITIES) {
       const citySlug = createSlug(city);
+      result.push({ loc: `/services/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
       for (const service of SERVICES) {
         const serviceSlug = createSlug(service);
-        result.push({ loc: `/services/${serviceSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
-        // Security city pages per service
         result.push({ loc: `/security/${serviceSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
       }
 
@@ -320,15 +317,20 @@ module.exports = {
       const localities = localitiesData[city] || [];
       for (const locality of localities) {
         const localitySlug = createSlug(locality);
+        result.push({
+          loc: `/services/${citySlug}/${localitySlug}`,
+          changefreq: 'monthly',
+          priority: 0.7,
+          lastmod: new Date().toISOString(),
+        });
         for (const service of SERVICES) {
           const serviceSlug = createSlug(service);
           result.push({
-            loc: `/services/${serviceSlug}/${citySlug}/${localitySlug}`,
+            loc: `/services/${citySlug}/${localitySlug}/${serviceSlug}`,
             changefreq: 'monthly',
             priority: 0.7,
             lastmod: new Date().toISOString(),
           });
-          // Security locality pages per service
           result.push({
             loc: `/security/${serviceSlug}/${citySlug}/${localitySlug}`,
             changefreq: 'monthly',

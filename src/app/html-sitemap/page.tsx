@@ -15,8 +15,6 @@ function getTotalLinks() {
 
   // Top-level indexes
   total += 5; // /services, /security, /brands, /repairs, /industries
-  // Service index pages (both families)
-  total += SERVICES.length; // /services/[service]
   total += SERVICES.length; // /security/[service]
   // Brand/repair/industry index pages
   total += BRANDS.length;
@@ -25,8 +23,7 @@ function getTotalLinks() {
 
   CITIES.forEach((city) => {
     const localities = LOCALITIES[city] || [];
-    // City pages per service for both routes
-    total += SERVICES.length; // /services/[service]/[city]
+    total += 1; // /services/[city]
     total += SERVICES.length; // /security/[service]/[city]
     // Brand/repair/industry city pages
     total += BRANDS.length;
@@ -34,8 +31,8 @@ function getTotalLinks() {
     total += INDUSTRIES.length;
 
     localities.forEach(() => {
-      // Locality pages per service for both routes
-      total += SERVICES.length; // /services/[service]/[city]/[locality]
+      total += 1; // /services/[city]/[locality]
+      total += SERVICES.length; // /services/[city]/[locality]/[service]
       total += SERVICES.length; // /security/[service]/[city]/[locality]
       // Brand/repair/industry locality pages
       total += BRANDS.length;

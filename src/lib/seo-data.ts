@@ -682,7 +682,17 @@ export function parseSlug(slug: string) {
 
 // Helper to find service by slug (exact or partial match)
 export function getServiceBySlug(slug: string): string | null {
-  return SERVICES.find(s => createSlug(s) === slug) || null;
+  const exact = SERVICES.find(s => createSlug(s) === slug);
+  if (exact) return exact;
+  const aliases: Record<string, string> = {
+    'smart-lock-installation': 'Smart Door Lock Installation',
+    'smart-door-lock': 'Smart Door Lock Installation',
+    'digital-lock-installation': 'Digital Door Lock Installation',
+    'digital-door-lock': 'Digital Door Lock Installation',
+    'video-door-phone': 'Video Door Phone Installation',
+    'biometric-lock': 'Biometric Lock Installation',
+  };
+  return aliases[slug] || null;
 }
 
 // Helper to find location (city or locality) by slug

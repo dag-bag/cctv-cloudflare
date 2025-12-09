@@ -9,6 +9,7 @@ import {
   CITIES,
   createSlug,
   getServiceContent,
+  getServiceBySlug,
 } from "../../../../../lib/seo-data";
 import styles from "../../../../[slug]/page.module.css";
 import BookingForm from "../../../../../components/BookingFormClient";
@@ -153,7 +154,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const locality = findOriginalFromSlug(localitySlug, LOCALITIES[city] || []);
-  const service = findOriginalFromSlug(serviceSlug, SERVICES);
+  const service = getServiceBySlug(serviceSlug) || findOriginalFromSlug(serviceSlug, SERVICES);
 
   if (!locality || !service) {
     return {
