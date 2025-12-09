@@ -3,14 +3,14 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CITIES, SERVICES, createSlug } from '../../../lib/seo-data';
+import { CITIES, LOCALITIES, createSlug } from '../../../lib/seo-data';
 import styles from '../../[slug]/page.module.css'; // Reusing styles
 // export const dynamic = 'force-static';
 // export const revalidate = false;
 
 type Props = {
   params: Promise<{
-    service: string;
+    city: string;
   }>;
 };
 
@@ -20,41 +20,46 @@ function findOriginalFromSlug(slug: string, list: string[]): string | undefined 
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { service: serviceSlug } = await params;
-  const service = findOriginalFromSlug(serviceSlug, SERVICES);
+  const { city: citySlug } = await params;
+  const city = findOriginalFromSlug(citySlug, CITIES);
 
-  if (!service) {
-    return { title: 'Service Not Found' };
+  if (!city) {
+    return {
+      title: 'City Not Found',
+    };
   }
 
-  const title = `${service} | Select City`;
-  const description = `Browse cities where we offer ${service.toLowerCase()}. Choose your city to view localities and book.`;
+  const title = `CCTV Camera Installation & Repair in ${city}`;
+  const description = `Leading CCTV installation and security camera services in ${city}. We serve all localities with expert technicians, best prices & 24/7 support. Book your service today! Call +91-87662-03976.`;
 
   return {
     title,
     description,
-    keywords: [`${service}`, `${service} near me`, `best ${service.toLowerCase()}`],
+    keywords: [`CCTV installation ${city}`, `CCTV repair ${city}`, `security camera installation ${city}`, `CCTV camera price ${city}`, `best cctv company in ${city}`, `cctv camera dealers in ${city}`],
     openGraph: {
       title,
       description,
       type: 'website',
-      url: `https://www.camharbor.in/services/${serviceSlug}`,
+      url: `https://www.camharbor.in/services/${citySlug}`,
       siteName: 'CamHarbor',
       locale: 'en_IN',
     },
     alternates: {
-      canonical: `https://www.camharbor.in/services/${serviceSlug}`,
+      canonical: `https://www.camharbor.in/services/${citySlug}`,
     },
   };
 }
 
-export default async function ServiceIndexPage({ params }: Props) {
-  const { service: serviceSlug } = await params;
-  const service = findOriginalFromSlug(serviceSlug, SERVICES);
+export default async function CityPage({ params }: Props) {
+  const { city: citySlug } = await params;
+  const city = findOriginalFromSlug(citySlug, CITIES);
 
-  if (!service) {
+  if (!city) {
     notFound();
   }
+
+  const localities = LOCALITIES[city] || [];
+  const firstLocality = localities[0] || '';
 
   // Schema Markup
   const breadcrumbSchema = {
@@ -70,8 +75,8 @@ export default async function ServiceIndexPage({ params }: Props) {
       {
         '@type': 'ListItem',
         'position': 2,
-        'name': service,
-        'item': `https://www.camharbor.in/services/${serviceSlug}`
+        'name': city,
+        'item': `https://www.camharbor.in/services/${citySlug}`
       }
     ]
   };
@@ -79,11 +84,11 @@ export default async function ServiceIndexPage({ params }: Props) {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    'itemListElement': CITIES.map((city, index) => ({
+    'itemListElement': localities.map((locality, index) => ({
       '@type': 'ListItem',
       'position': index + 1,
-      'url': `https://www.camharbor.in/services/${serviceSlug}/${createSlug(city)}`,
-      'name': city
+      'url': `https://www.camharbor.in/services/${citySlug}/${createSlug(locality)}`,
+      'name': locality
     }))
   };
 
@@ -92,7 +97,7 @@ export default async function ServiceIndexPage({ params }: Props) {
     '@type': 'LocalBusiness',
     'name': 'CamHarbor',
     'telephone': '+91-8766203976',
-    'areaServed': { '@type': 'AdministrativeArea', 'name': 'Delhi NCR' },
+    'areaServed': { '@type': 'City', 'name': city },
     'priceRange': '₹₹',
     'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.9', 'reviewCount': '500' }
   };
@@ -109,7 +114,7 @@ export default async function ServiceIndexPage({ params }: Props) {
         <div className={styles.heroBackground}>
           <Image
             src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=2070&auto=format&fit=crop"
-            alt={`${service} across Delhi NCR`}
+            alt={`CCTV Installation and Security Services in ${city}`}
             fill
             priority
             sizes="100vw"
@@ -118,10 +123,10 @@ export default async function ServiceIndexPage({ params }: Props) {
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>
-            Select Your City for <span className={styles.highlight}>{service}</span>
+            Security Services in <span className={styles.highlight}>{city}</span>
           </h1>
           <p className={styles.subtitle}>
-            Choose your city to continue to locality selection and book.
+            Professional CCTV installation and security solutions across {city}. Select your locality below.
           </p>
         </div>
       </header>
@@ -130,42 +135,58 @@ export default async function ServiceIndexPage({ params }: Props) {
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <div className={styles.breadcrumbContent}>
           <Link href="/" className={styles.link}>Home</Link> &gt;{' '}
-          <span className={styles.activeBreadcrumb}>{service}</span>
+          <span className={styles.activeBreadcrumb}>{city}</span>
         </div>
       </nav>
 
       <main className={styles.main}>
         <div className={styles.contentSection} style={{ width: '100%' }}>
           <section>
-            <h2 className={styles.sectionTitle}>Select Your City</h2>
+            <h2 className={styles.sectionTitle}>Select Your Locality in {city}</h2>
             <div className={styles.featuresGrid}>
-              {CITIES.map((city) => {
-                const citySlug = createSlug(city);
+              {localities.map((locality, index) => {
+                const localitySlug = createSlug(locality);
                 return (
                   <Link 
-                    key={city} 
-                    href={`/services/${serviceSlug}/${citySlug}`}
+                    key={index} 
+                    href={`/services/${citySlug}/${localitySlug}`}
                     className={styles.featureCard}
-                    aria-label={`Open ${service} in ${city}`}
+                    aria-label={`Open ${locality} services in ${city}`}
                     style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
                   >
-                    <span className={styles.checkIcon}>🏙️</span>
-                    <span className={styles.featureText}>{city}</span>
+                    <span className={styles.checkIcon}>📍</span>
+                    <span className={styles.featureText}>{locality}</span>
                   </Link>
                 );
               })}
             </div>
           </section>
 
-          
+          <section style={{ marginTop: '4rem' }}>
+            <h2 className={styles.sectionTitle}>Top Services in {city}</h2>
+            <div className={styles.featuresGrid}>
+              {["CCTV Camera Installation","IP Camera Installation","CCTV Repair","Access Control System","Biometric Installation","Video Door Phone Installation"].map((service, i) => (
+                <Link
+                  key={i}
+                  href={firstLocality ? `/services/${citySlug}/${createSlug(firstLocality)}/${createSlug(service)}` : `/services/${citySlug}`}
+                  className={styles.featureCard}
+                  aria-label={`Explore ${service} in ${city}`}
+                  style={{ textDecoration: 'none', color: 'inherit', cursor: 'pointer' }}
+                >
+                  <span className={styles.checkIcon}>🛡️</span>
+                  <span className={styles.featureText}>{service}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
 
           {/* Why Choose Us Section */}
           <section style={{ marginTop: '4rem' }}>
-            <h2 className={styles.sectionTitle}>Why Choose CamHarbor?</h2>
+            <h2 className={styles.sectionTitle}>Why Choose CamHarbor in {city}?</h2>
             <div className={styles.featuresGrid}>
               <div className={styles.featureCard}>
                 <span className={styles.checkIcon}>⚡</span>
-                <span className={styles.featureText}>Fast Service Across Cities</span>
+                <span className={styles.featureText}>Fast Service in {city}</span>
               </div>
               <div className={styles.featureCard}>
                 <span className={styles.checkIcon}>👨‍🔧</span>
@@ -182,9 +203,9 @@ export default async function ServiceIndexPage({ params }: Props) {
             </div>
             <div className={styles.text} style={{ marginTop: '2rem' }}>
               <p>
-                We are the leading provider of security solutions across Delhi NCR. 
+                We are the leading provider of security solutions in <strong>{city}</strong>. 
                 Whether you need a new CCTV camera installation, repair of existing systems, or advanced biometric access controls, 
-                our team serves all listed cities and localities. We ensure high-quality workmanship and reliable after-sales support.
+                our team is ready to serve every locality in {city}. We ensure high-quality workmanship and reliable after-sales support.
               </p>
             </div>
           </section>
