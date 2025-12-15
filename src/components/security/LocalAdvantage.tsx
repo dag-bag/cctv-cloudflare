@@ -8,7 +8,7 @@ export default function LocalAdvantage() {
         <div className={styles.card}>
           <div className={styles.icon}>⚡</div>
           <h3>30-Minute Response</h3>
-          <p>We are just minutes away from Aali Village. We don't get stuck in main Delhi traffic to reach you.</p>
+          <p>We are just minutes away from Aali Village. We don&apos;t get stuck in main Delhi traffic to reach you.</p>
         </div>
         <div className={styles.card}>
           <div className={styles.icon}>💰</div>

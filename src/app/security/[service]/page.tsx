@@ -56,7 +56,7 @@ export default async function SecurityServicePage(props: Props) {
       <section className={styles.citiesSection}>
         <h2 className={styles.sectionTitle}>Our Security Protocol</h2>
         <div className={styles.featuresGrid}>
-           {content.sections[1].steps?.map((step, i) => (
+           {content.sections[1]?.steps?.map((step, i) => (
              <div key={i} className={styles.featureCard}>
                <strong>{step.title}</strong>
                <p>{step.description}</p>

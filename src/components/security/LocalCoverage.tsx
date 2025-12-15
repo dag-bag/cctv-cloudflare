@@ -26,12 +26,12 @@ const reviews = [
 export default function LocalCoverage() {
   return (
     <section className={styles.container}>
-      <h2 className={styles.heading}>Trusted by Delhi's Neighborhoods</h2>
+      <h2 className={styles.heading}>Trusted by Delhi&apos;s Neighborhoods</h2>
       <div className={styles.carouselWrapper}>
         <div className={styles.carousel}>
           {reviews.map((review, index) => (
             <div key={index} className={styles.card}>
-              <p className={styles.reviewText}>"{review.text}"</p>
+              <p className={styles.reviewText}>&quot;{review.text}&quot;</p>
               <div className={styles.reviewer}>
                 <span className={styles.name}>{review.name}</span>
                 <span className={styles.location}>, {review.location}</span>

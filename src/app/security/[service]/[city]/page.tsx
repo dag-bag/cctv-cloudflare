@@ -30,7 +30,7 @@ export default async function SecurityCityPage(props: Props) {
   const params = await props.params
   const { service, city } = params
   
-  const cityData = (localitiesData as any)[capitalize(city)]
+  const cityData = (localitiesData as Record<string, string[]>)[capitalize(city)]
   if (!cityData) {
     const cityKey = Object.keys(localitiesData).find(k => k.toLowerCase() === city.toLowerCase())
     if (!cityKey) return notFound() 
@@ -60,7 +60,7 @@ export default async function SecurityCityPage(props: Props) {
       <div className={styles.section}>
         <h2 className={styles.sectionTitle}>Advanced Protection for {capitalize(city)}</h2>
         <div className={styles.featuresGrid}>
-           {content.sections[0].points.map((point, i) => (
+           {content.sections[0]?.points?.map((point, i) => (
              <div key={i} className={styles.featureCard}>
                <span className={styles.shieldIcon}>🛡️</span> {point}
              </div>

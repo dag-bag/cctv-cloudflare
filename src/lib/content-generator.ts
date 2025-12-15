@@ -333,9 +333,8 @@ export function generateBrandContent(service: string, locality: string, city: st
   };
 }
 
-// Generate security-service focused content (Unique from standard installation)
 export function generateSecurityContent(service: string, locality: string, city: string) {
-  const category = getServiceCategory(service);
+  // const category = getServiceCategory(service);
   
   return {
     heroTitle: `Advanced ${service} Solutions in ${locality}`,
