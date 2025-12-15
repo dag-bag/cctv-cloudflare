@@ -173,7 +173,7 @@ export default async function SlugPage({ params }: Props) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://www.camharbor.in/" },
-        { "@type": "ListItem", position: 2, name: city, item: `https://www.camharbor.in/services/${createSlug(service)}/${citySlug}` },
+        { "@type": "ListItem", position: 2, name: city, item: `https://www.camharbor.in/services/${citySlug}` },
         { "@type": "ListItem", position: 3, name: locality, item: `https://www.camharbor.in/${slug}` }
       ]
     });
@@ -205,7 +205,7 @@ export default async function SlugPage({ params }: Props) {
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
           <div className={styles.breadcrumbContent}>
             <Link href="/" className={styles.link}>Home</Link> &gt;{" "}
-            <Link href={`/services/${createSlug(service)}/${citySlug}`} className={styles.link}>{city}</Link> &gt;{" "}
+            <Link href={`/services/${citySlug}`} className={styles.link}>{city}</Link> &gt;{" "}
             <span className={styles.activeBreadcrumb}>{locality}</span>
           </div>
         </nav>

@@ -133,8 +133,8 @@ function generateAllLinks() {
 // }
 
 export const metadata: Metadata = {
-  title: 'HTML Sitemap - All Services & Locations',
-  description: 'Comprehensive list of all CCTV installation and repair services across Delhi NCR locations.',
+  title: 'HTML Sitemap',
+  description: 'Browse all pages. Find services and locations fast.',
   robots: 'index, follow',
   alternates: { canonical: 'https://www.camharbor.in/html-sitemap' },
 };
@@ -162,9 +162,9 @@ export default async function HtmlSitemapPage({ params }: { params: Promise<{ pa
     <div className={styles.container}>
       <main className={styles.section}>
         <div className={styles.content}>
-          <h1 className={styles.sectionTitle}>Site Index - Page {page}</h1>
+          <h1 className={styles.sectionTitle}>Site Index — Page {page}</h1>
           <p className={styles.sectionSubtitle}>
-            Complete directory of our services across all locations.
+            Browse all pages. Find services and locations in one place.
             <br />
             <span style={{ fontSize: '0.9em', opacity: 0.8 }}>
               Total URLs: {allLinks.length.toLocaleString()} | Pages: {totalPages}

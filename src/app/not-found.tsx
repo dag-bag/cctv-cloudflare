@@ -29,7 +29,7 @@ export default function NotFound() {
           }}>
             Go Home
           </Link>
-          <Link href="/services/cctv-camera-installation" style={{ 
+          <Link href="/services" style={{ 
             padding: '0.75rem 1.5rem', 
             backgroundColor: 'transparent', 
             border: '1px solid #475569',
@@ -38,7 +38,7 @@ export default function NotFound() {
             textDecoration: 'none',
             fontWeight: '600'
           }}>
-            View Services
+            Browse Services
           </Link>
         </div>
       </div>

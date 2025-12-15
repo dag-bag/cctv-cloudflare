@@ -259,6 +259,7 @@ module.exports = {
 
     // Index pages
     
+    result.push({ loc: `/services`, changefreq: 'weekly', priority: 0.8, lastmod: new Date().toISOString() });
     result.push({ loc: `/security`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
     result.push({ loc: `/brands`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
     result.push({ loc: `/repairs`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });

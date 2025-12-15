@@ -47,12 +47,12 @@ function getTotalLinks() {
 }
 
 export const metadata: Metadata = {
-  title: 'HTML Sitemap - All CCTV Installation Services & Locations | Complete Site Index',
-  description: 'Complete HTML sitemap of all CCTV installation, repair, and security camera services across Delhi NCR. Browse all cities, localities, and services for easy navigation and SEO.',
+  title: 'HTML Sitemap',
+  description: 'Browse all pages. Find services and locations fast.',
   robots: 'index, follow',
   openGraph: {
-    title: 'HTML Sitemap - All CCTV Services & Locations',
-    description: 'Complete directory of CCTV installation services across Delhi NCR',
+    title: 'HTML Sitemap',
+    description: 'Browse all pages for our services and locations',
     type: 'website',
   },
   alternates: { canonical: 'https://www.camharbor.in/html-sitemap' },
@@ -71,10 +71,10 @@ export default function HtmlSitemapIndex() {
         <div className={styles.content}>
           <h1 className={styles.sectionTitle}>HTML Sitemap</h1>
           <p className={styles.sectionSubtitle}>
-            Complete directory of all our CCTV installation and repair services across Delhi NCR.
+            Browse all pages. Find services and locations in one place.
             <br />
             <span style={{ fontSize: '0.9em', opacity: 0.8 }}>
-              Total URLs: <strong>{totalLinks.toLocaleString()}</strong> | Organized across <strong>{totalPages}</strong> pages
+              Total URLs: <strong>{totalLinks.toLocaleString()}</strong> | Pages: <strong>{totalPages}</strong>
             </span>
           </p>
 
