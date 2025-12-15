@@ -8,8 +8,8 @@ import styles from '../[slug]/page.module.css';
 // export const revalidate = false;
 
 export const metadata: Metadata = {
-  title: 'Industries We Serve | CamHarbor',
-  description: 'Sector-specific CCTV solutions for Delhi NCR across industries.',
+  title: 'CCTV Solutions by Industry — Delhi NCR',
+  description: 'Browse sectors for tailored CCTV installation, monitoring, and access control across Delhi NCR.',
   alternates: { canonical: 'https://www.camharbor.in/industries' },
 };
 

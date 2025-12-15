@@ -4,14 +4,14 @@ import Link from "next/link";
 import styles from "../[slug]/page.module.css";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | CamHarbor",
+  title: "Privacy Policy — CCTV Services Delhi NCR",
   description:
-    "Read CamHarbor's privacy policy covering data collection, usage, cookies, retention, and user rights.",
+    "Read our privacy policy covering data collection, usage, cookies, retention, and user rights for CCTV and security services.",
   alternates: { canonical: "https://www.camharbor.in/privacy-policy" },
   openGraph: {
-    title: "Privacy Policy | CamHarbor",
+    title: "Privacy Policy — CCTV Services Delhi NCR",
     description:
-      "Learn how CamHarbor collects, uses, and protects your information, including cookies, retention, and your rights.",
+      "Learn how we collect, use, and protect your information, including cookies, retention, and your rights.",
     type: "article",
     url: "https://www.camharbor.in/privacy-policy",
   },

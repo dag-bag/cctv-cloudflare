@@ -9,15 +9,15 @@ import styles from "./page.module.css";
 
 // Metadata for homepage
 export const metadata: Metadata = {
-  title: `${BUSINESS_CONFIG.name} - CCTV Camera Installation & Repair Services in Delhi NCR`,
-  description: "Top-rated CCTV installation, repair & security services in Delhi NCR. 500+ happy customers. Best prices, expert technicians & 24/7 support. Call now for a free quote!",
-  keywords: "CCTV installation Delhi, CCTV repair Delhi, security camera installation, CCTV services Delhi, home security Delhi, best cctv camera installation, cctv camera price delhi",
+  title: "CCTV Camera Installation & Repair Services in Delhi NCR",
+  description: "Top-rated CCTV installation, repair & security services in Delhi NCR. Best prices, expert technicians & fast support. Call now for a free quote!",
+  keywords: "CCTV installation Delhi, CCTV repair Delhi, access control, video door phone, security camera installation, CCTV services Delhi",
   openGraph: {
-    title: `${BUSINESS_CONFIG.name} - CCTV Installation & Repair in Delhi`,
-    description: "Professional CCTV services across Delhi. 500+ happy customers, 10+ years experience. Call for free consultation!",
+    title: "CCTV Installation & Repair in Delhi NCR",
+    description: "Professional CCTV services across Delhi. Expert technicians, same-day visits. Call for free consultation!",
     type: "website",
     url: "https://www.camharbor.in",
-    siteName: BUSINESS_CONFIG.name,
+    siteName: "CCTV Services Delhi NCR",
     locale: "en_IN",
     images: [
       {

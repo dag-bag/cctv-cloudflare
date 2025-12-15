@@ -133,8 +133,9 @@ function generateAllLinks() {
 // }
 
 export const metadata: Metadata = {
-  title: 'HTML Sitemap',
-  description: 'Browse all pages. Find services and locations fast.',
+  title: 'CCTV Installation & Repair Services Sitemap — Delhi NCR',
+  description: 'Browse all CCTV installation, repair, access control, and video door phone pages across Delhi, Gurgaon, Noida, Ghaziabad, Faridabad, Greater Noida, Kurnool.',
+  keywords: ['CCTV installation','CCTV repair','access control','video door phone','Delhi','Gurgaon','Noida','Ghaziabad','Faridabad','Greater Noida','Kurnool'],
   robots: 'index, follow',
   alternates: { canonical: 'https://www.camharbor.in/html-sitemap' },
 };

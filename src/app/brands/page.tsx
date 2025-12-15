@@ -10,8 +10,8 @@ import styles from '../[slug]/page.module.css';
 const BRANDS = ['Hikvision','CP Plus','Dahua','Honeywell','Bosch','Panasonic','Godrej','Samsung','Sony','Tiandy','Uniview','Ezviz'];
 
 export const metadata: Metadata = {
-  title: 'Brands We Install | CamHarbor',
-  description: 'Explore CCTV brands we install and support across Delhi NCR.',
+  title: 'CCTV Brands We Install — Cities & Localities',
+  description: 'Explore supported CCTV brands and view available cities and localities across Delhi NCR.',
   alternates: { canonical: 'https://www.camharbor.in/brands' },
 };
 

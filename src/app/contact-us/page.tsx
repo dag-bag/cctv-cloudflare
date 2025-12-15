@@ -6,8 +6,8 @@ import CTAButtons from "@/components/CTAButtons";
 import styles from "@/app/page.module.css"; // Reusing existing styles for consistency
 
 export const metadata: Metadata = {
-  title: `Contact Us - ${BUSINESS_CONFIG.name}`,
-  description: `Contact ${BUSINESS_CONFIG.name} for CCTV installation and security services in Delhi NCR. Call ${BUSINESS_CONFIG.phone} or visit our office.`,
+  title: "Contact CCTV Installers — Delhi NCR Support",
+  description: "Get in touch for CCTV installation, repair, access control, and video door phone services across Delhi NCR. Call or WhatsApp for quick support.",
 };
 
 export default function ContactUs() {

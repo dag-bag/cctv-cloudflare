@@ -21,10 +21,10 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: {
-    default: `${BUSINESS_CONFIG.name} - Professional CCTV Installation & Repair Services in Delhi`,
-    template: `%s | ${BUSINESS_CONFIG.name}`,
+    default: 'CCTV Installation & Repair Services in Delhi NCR',
+    template: '%s',
   },
-  description: BUSINESS_CONFIG.defaultDescription,
+  description: 'Professional CCTV installation, repair, access control, and video door phone services across Delhi NCR. Same-day visits, expert technicians, and transparent pricing.',
   keywords: BUSINESS_CONFIG.keywords,
   authors: [{ name: BUSINESS_CONFIG.name }],
   creator: BUSINESS_CONFIG.name,
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://www.camharbor.in",
-    siteName: BUSINESS_CONFIG.name,
-    title: `${BUSINESS_CONFIG.name} - Professional CCTV Installation & Repair Services in Delhi`,
-    description: BUSINESS_CONFIG.defaultDescription,
+    siteName: 'CCTV Services Delhi NCR',
+    title: 'CCTV Installation & Repair Services in Delhi NCR',
+    description: 'Professional CCTV installation, repair, access control, and video door phone services across Delhi NCR.',
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BUSINESS_CONFIG.name} - Professional CCTV Installation & Repair Services in Delhi`,
-    description: BUSINESS_CONFIG.defaultDescription,
+    title: 'CCTV Installation & Repair Services in Delhi NCR',
+    description: 'Professional CCTV installation, repair, access control, and video door phone services across Delhi NCR.',
   },
   robots: {
     index: true,
