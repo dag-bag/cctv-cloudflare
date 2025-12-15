@@ -340,21 +340,32 @@
 }
 
 .stickyCall, .stickyWhatsapp {
-  flex: 1;
+  flex: 1; /* Ensures 50/50 split */
   text-align: center;
   padding: 1rem;
-  font-weight: 700;
+  font-weight: 800; /* Extra bold */
   color: var(--white);
   text-transform: uppercase;
-  font-size: 1rem;
+  font-size: 1.1rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .stickyCall {
-  background: #dc2626;
+  background: #dc2626; /* Red */
 }
 
 .stickyWhatsapp {
-  background: #25D366;
+  background: #25D366; /* Green */
+}
+
+@media (min-width: 768px) {
+  .stickyMobile {
+    display: none; /* Hide on desktop */
+  }
 }
 
 

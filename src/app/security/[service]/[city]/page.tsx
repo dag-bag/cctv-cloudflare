@@ -9,13 +9,14 @@ import styles from './page.module.css'
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ')
 
 type Props = {
-  params: {
+  params: Promise<{
     service: string
     city: string
-  }
+  }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const service = capitalize(params.service)
   const city = capitalize(params.city)
   
@@ -25,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function SecurityCityPage({ params }: Props) {
+export default async function SecurityCityPage(props: Props) {
+  const params = await props.params
   const { service, city } = params
   
   const cityData = (localitiesData as any)[capitalize(city)]
@@ -71,7 +73,7 @@ export default function SecurityCityPage({ params }: Props) {
         <h2 className={styles.sectionTitle}>Coverage Areas in {capitalize(city)}</h2>
         <p className={styles.sectionSubtitle}>Select your locality to see technician availability</p>
         <div className={styles.localitiesGrid}>
-          {cityData?.slice(0, 60).map((loc: string) => (
+          {cityData?.map((loc: string) => (
              <Link 
                key={loc} 
                href={`/security/${service}/${city.toLowerCase()}/${loc.toLowerCase().replace(/ /g, '-')}`}

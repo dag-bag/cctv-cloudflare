@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import ServiceGrid from '@/components/security/ServiceGrid'
 import TrustSignals from '@/components/security/TrustSignals'
+import { SERVICES, createSlug } from '@/lib/seo-data'
 import styles from './page.module.css'
 
 export const metadata: Metadata = {
@@ -27,6 +28,24 @@ export default function SecurityPage() {
       {/* Service Component */}
       <div id="services">
         <ServiceGrid />
+        
+        {/* Full Service Directory */}
+        <section className={styles.directorySection}>
+           <div className={styles.directoryContainer}>
+             <h2 className={styles.directoryTitle}>Browse All Security Services</h2>
+             <div className={styles.directoryGrid}>
+               {SERVICES.map((service) => (
+                 <Link 
+                   key={service} 
+                   href={`/security/${createSlug(service)}`}
+                   className={styles.directoryLink}
+                 >
+                   {service}
+                 </Link>
+               ))}
+             </div>
+           </div>
+        </section>
       </div>
 
       {/* Trust Signals */}

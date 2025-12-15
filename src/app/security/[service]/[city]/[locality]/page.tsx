@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { Fragment } from 'react'
 import { generateSecurityContent } from '@/lib/content-generator'
 import LocalAdvantage from '@/components/security/LocalAdvantage'
 import styles from './page.module.css'
@@ -6,14 +7,15 @@ import styles from './page.module.css'
 const capitalize = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ') : '')
 
 type Props = {
-  params: {
+  params: Promise<{
     service: string
     city: string
     locality: string
-  }
+  }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const service = capitalize(params?.service)
   const city = capitalize(params?.city)
   const locality = capitalize(params?.locality)
@@ -24,7 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function SecurityLocalityPage({ params }: Props) {
+export default async function SecurityLocalityPage(props: Props) {
+  const params = await props.params
   const { service, city, locality } = params
   // Use unique security content
   const content = generateSecurityContent(capitalize(service), capitalize(locality), capitalize(city))
@@ -139,11 +142,11 @@ export default function SecurityLocalityPage({ params }: Props) {
               <div className={styles.compHeader}>HD Analog (Good)</div>
               
               {content.techComparison.comparison.map((row, i) => (
-                <>
-                  <div key={`h-${i}`} className={styles.compCellHeader}>{row.feature}</div>
-                  <div key={`ip-${i}`} className={styles.compCell}>{row.ip}</div>
-                  <div key={`an-${i}`} className={styles.compCell}>{row.analog}</div>
-                </>
+                <Fragment key={i}>
+                  <div className={styles.compCellHeader}>{row.feature}</div>
+                  <div className={styles.compCell}>{row.ip}</div>
+                  <div className={styles.compCell}>{row.analog}</div>
+                </Fragment>
               ))}
             </div>
           </div>

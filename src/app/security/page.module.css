@@ -116,3 +116,43 @@
     text-align: center;
   }
 }
+
+/* Directory Section */
+.directorySection {
+  padding: 4rem 1rem;
+  background: var(--bg-light);
+}
+
+.directoryContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.directoryTitle {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.directoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.directoryLink {
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.directoryLink:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateX(5px);
+}

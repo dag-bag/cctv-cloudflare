@@ -1,6 +1,8 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { generateSecurityContent } from '@/lib/content-generator'
+import { CITIES, createSlug } from '@/lib/seo-data'
+
 import UrgencyBanner from '@/components/security/UrgencyBanner'
 import TechSpecs from '@/components/security/TechSpecs'
 import ProcessTimeline from '@/components/security/ProcessTimeline'
@@ -10,12 +12,13 @@ import styles from './page.module.css'
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ')
 
 type Props = {
-  params: {
+  params: Promise<{
     service: string
-  }
+  }>
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params
   const service = capitalize(params.service)
   
   return {
@@ -24,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default function SecurityServicePage({ params }: Props) {
+export default async function SecurityServicePage(props: Props) {
+  const params = await props.params
   const { service } = params
   
   // Generating content for a generic "City" context since this is the service overview
@@ -71,8 +75,8 @@ export default function SecurityServicePage({ params }: Props) {
       <section className={styles.citiesSection}>
         <h2 className={styles.sectionTitle}>We Serve Major Cities</h2>
         <div className={styles.citiesGrid}>
-           {['Delhi', 'Gurgaon', 'Noida'].map(city => (
-             <Link key={city} href={`/security/${service}/${city.toLowerCase()}`} className={styles.cityLink}>
+           {CITIES.map(city => (
+             <Link key={city} href={`/security/${service}/${createSlug(city)}`} className={styles.cityLink}>
                {capitalize(service)} in {city}
              </Link>
            ))}
