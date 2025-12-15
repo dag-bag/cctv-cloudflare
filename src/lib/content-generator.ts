@@ -413,6 +413,84 @@ export function generateSecurityContent(service: string, locality: string, city:
         question: `Do you offer annual maintenance in ${locality}?`,
         answer: `We offer comprehensive AMC packages for ${locality} clients, ensuring your security grid is always active and up to date.`
       }
-    ]
+    ],
+
+    // New Rich SEO Sections
+    pricing: {
+      title: `Estimated ${service} Cost in ${locality}`,
+      description: `Transparency is key. Compare our competitive rates with standard market prices in ${locality}.`,
+      table: [
+        { 
+          item: '2 Camera Set (HD - 2MP)', 
+          marketPrice: '₹12,500 - ₹14,500',
+          offerPrice: '₹7,000 - ₹12,000',
+          note: 'Includes 500GB/1TB Hard Disk, basic power supply, and standard installation.'
+        },
+        { 
+          item: '4 Camera Set (HD - 2MP)', 
+          marketPrice: '₹18,500 - ₹22,000',
+          offerPrice: '₹12,000 - ₹18,000',
+          note: 'Popular mid-range analog setup. Includes DVR, 1TB HDD, SMPS, and basic installation.'
+        },
+        { 
+          item: '4 Camera IP Set (5MP)', 
+          marketPrice: '₹28,500 - ₹35,000',
+          offerPrice: '₹20,000 - ₹28,000',
+          note: 'High-quality IP setup. Includes 4/8-channel NVR, PoE switch, and 1TB/2TB HDD. Requires CAT6 cable.'
+        },
+        { 
+          item: '8 Camera Setup (HD - 2MP)', 
+          marketPrice: '₹35,000 - ₹45,000',
+          offerPrice: '₹25,000 - ₹35,000',
+          note: 'Wired HD system with 8-channel DVR, 1TB/2TB HDD. Cost depends on cable length.'
+        },
+        { 
+          item: '8 Camera IP Set (5MP)', 
+          marketPrice: 'Not Listed',
+          offerPrice: '₹30,000 - ₹40,000+',
+          note: 'High-end 8-camera range. Requires 8-channel NVR, 8-Port PoE Switch, and 2TB HDD.'
+        },
+        { 
+          item: 'Installation Charges', 
+          marketPrice: '₹500/camera',
+          offerPrice: 'Included',
+          note: 'Basic installation is included in the package price.'
+        },
+        { 
+          item: 'Cable Cost', 
+          marketPrice: '₹45/meter',
+          offerPrice: '₹35/meter',
+          note: 'Charged as per actual usage.'
+        }
+      ]
+    },
+
+    techComparison: {
+      title: `IP vs HD Analog Cameras: What's Best for ${locality}?`,
+      content: `Choosing the right technology is crucial for security in ${locality}.`,
+      comparison: [
+        { feature: 'Resolution', ip: 'Up to 4K (8MP+)', analog: 'Up to 5MP' },
+        { feature: 'Smart Features', ip: 'AI Detection, Face Recog', analog: 'Motion Detection' },
+        { feature: 'Cabling', ip: 'Single CAT6 Cable (PoE)', analog: 'Coax + Power Cable' },
+        { feature: 'Remote View', ip: 'Faster & clearer', analog: 'Standard quality' }
+      ]
+    },
+
+    troubleshooting: {
+      title: `Common Security Issues in ${locality} We Fix`,
+      issues: [
+        `"No Video" or Black Screen on DVR`,
+        `DVR Beeping Sound continuously`,
+        `Forgot Admin Password for Hikvision/CP Plus`,
+        `Camera flickering at night`,
+        `Mobile View "Network Error" or "Offline"`,
+        `Hard Disk not detected error`
+      ]
+    },
+
+    brandComparison: {
+      title: `Top Brands We Install in ${locality}`,
+      brands: ['Hikvision', 'CP Plus', 'Dahua', 'Honeywell', 'Godrej', 'Panasonic']
+    }
   };
 }

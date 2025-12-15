@@ -275,18 +275,19 @@
 .mapSection {
   padding: 4rem 1rem;
   text-align: center;
-  background: #0f172a;
-  color: var(--white);
+  background: #f8fafc;
+  color: var(--text-primary);
 }
 
 .mapTitle {
   font-size: 2rem;
   margin-bottom: 2rem;
+  color: var(--primary-color);
 }
 
 .mapContainer {
   height: 300px;
-  background: #1e293b;
+  background: #fff;
   border-radius: var(--radius-lg);
   max-width: 800px;
   margin: 0 auto 1.5rem;
@@ -295,7 +296,8 @@
   justify-content: center;
   position: relative;
   overflow: hidden;
-  border: 1px solid #334155;
+  border: 1px solid #cbd5e1;
+  box-shadow: var(--shadow-sm);
 }
 
 .pin {
@@ -323,7 +325,7 @@
 }
 
 .mapSubtitle {
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 /* Sticky Mobile */
@@ -355,8 +357,139 @@
   background: #25D366;
 }
 
-@media (min-width: 768px) {
-  .stickyMobile {
-    display: none;
+
+/* New Sections */
+.section, .sectionAlt {
+  padding: 4rem 1rem;
+}
+
+.sectionAlt {
+  background: #f1f5f9;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-size: 2rem;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sectionDesc {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+}
+
+/* Pricing Table */
+.priceTableContainer {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  background: var(--white);
+}
+
+.priceTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.priceTable th, .priceTable td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.priceTable th {
+  background: var(--primary-color);
+  color: var(--white); /* White text on dark header */
+  font-weight: 600;
+}
+
+.priceTable td {
+  color: #334155; /* Dark text on white body */
+}
+
+/* ... existing code ... */
+
+.tableNote {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* Tech Comparison Grid */
+.comparisonGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: #cbd5e1; /* Border color */
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.compHeader {
+  background: var(--primary-color);
+  color: var(--white); /* White text on dark header */
+  padding: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.compCellHeader {
+  background: #e2e8f0;
+  font-weight: 600;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  color: #334155; /* Dark text on light gray header */
+}
+
+.compCell {
+  background: var(--white);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  color: #334155; /* Dark text on white cell */
+}
+
+@media (max-width: 600px) {
+  .comparisonGrid {
+    font-size: 0.9rem;
   }
+  .compHeader, .compCell, .compCellHeader {
+    padding: 0.5rem;
+  }
+}
+
+/* Troubleshooting */
+.troubleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.troubleCard {
+  background: var(--white);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-left: 4px solid #f59e0b; /* Warning color */
+}
+
+/* Map specific override */
+.mapContainer iframe {
+  width: 100%;
+  height: 100%;
 }

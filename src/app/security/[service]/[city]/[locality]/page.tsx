@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import { generateSecurityContent } from '@/lib/content-generator' // New import
+import { generateSecurityContent } from '@/lib/content-generator'
 import LocalAdvantage from '@/components/security/LocalAdvantage'
 import styles from './page.module.css'
 
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locality = capitalize(params?.locality)
   
   return {
-    title: `${service} in ${locality}, ${city} — CCTV Security`,
-    description: `Professional ${service.toLowerCase()} in ${locality}, ${city}. Same-day visits, expert technicians, and transparent pricing.`,
+    title: `Best ${service} in ${locality}, ${city} | Fast Installation`,
+    description: `Professional ${service.toLowerCase()} in ${locality}. 30-min response time. Expert technicians for ${locality} & ${city}. Get a free quote now.`,
   }
 }
 
@@ -94,6 +94,79 @@ export default function SecurityLocalityPage({ params }: Props) {
         ))}
       </section>
 
+      {/* Pricing Section */}
+      {content.pricing && (
+        <section className={styles.sectionAlt}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>{content.pricing.title}</h2>
+            <p className={styles.sectionDesc}>{content.pricing.description}</p>
+            <div className={styles.priceTableContainer}>
+              <table className={styles.priceTable}>
+                <thead>
+                  <tr>
+                    <th>Package / Item</th>
+                    <th>Market Price</th>
+                    <th>Our Price</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {content.pricing.table.map((row, i) => (
+                    <tr key={i}>
+                      <td>{row.item}</td>
+                      <td style={{ textDecoration: 'line-through', color: '#94a3b8' }}>{row.marketPrice}</td>
+                      <td style={{ fontWeight: 'bold', color: '#16a34a' }}>{row.offerPrice}</td>
+                      <td className={styles.tableNote}>{row.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className={styles.note}>*Prices may vary based on exact requirements and cable length.</p>
+          </div>
+        </section>
+      )}
+
+      {/* Tech Comparison */}
+      {content.techComparison && (
+        <section className={styles.section}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>{content.techComparison.title}</h2>
+            <p className={styles.sectionDesc}>{content.techComparison.content}</p>
+            <div className={styles.comparisonGrid}>
+              <div className={styles.compHeader}>Feature</div>
+              <div className={styles.compHeader}>IP Camera (Best)</div>
+              <div className={styles.compHeader}>HD Analog (Good)</div>
+              
+              {content.techComparison.comparison.map((row, i) => (
+                <>
+                  <div key={`h-${i}`} className={styles.compCellHeader}>{row.feature}</div>
+                  <div key={`ip-${i}`} className={styles.compCell}>{row.ip}</div>
+                  <div key={`an-${i}`} className={styles.compCell}>{row.analog}</div>
+                </>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Troubleshooting */}
+      {content.troubleshooting && (
+        <section className={styles.sectionAlt}>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>{content.troubleshooting.title}</h2>
+            <div className={styles.troubleGrid}>
+              {content.troubleshooting.issues.map((issue, i) => (
+                <div key={i} className={styles.troubleCard}>
+                  <span className={styles.alertIcon}>⚠️</span>
+                  <span>{issue}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* FAQ */}
       <section className={styles.faqSection}>
         <h2 className={styles.faqTitle}>Security Questions for {capitalize(locality)}</h2>
@@ -107,12 +180,18 @@ export default function SecurityLocalityPage({ params }: Props) {
         </div>
       </section>
 
-       {/* Map / Service Area */}
+      {/* Map / Service Area */}
       <section className={styles.mapSection}>
-        <h2 className={styles.mapTitle}>Patrolling Area: {capitalize(locality)}</h2>
+        <h2 className={styles.mapTitle}>Locating Technicians near {capitalize(locality)}</h2>
         <div className={styles.mapContainer}>
-             <div className={styles.pin}>📍 Technicians near {capitalize(locality)}</div>
-             <div className={styles.radarEffect}></div>
+          <iframe 
+            width="100%" 
+            height="100%" 
+            frameBorder="0" 
+            style={{ border: 0 }}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(locality)},${encodeURIComponent(city)}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
+            aria-label={`Map of ${locality}`}
+          ></iframe>
         </div>
         <p className={styles.mapSubtitle}>We cover all sectors, blocks, and markets in {capitalize(locality)}</p>
       </section>
@@ -122,6 +201,35 @@ export default function SecurityLocalityPage({ params }: Props) {
         <a href="tel:+918766203976" className={styles.stickyCall}>Call Now</a>
         <a href="https://wa.me/918766203976" className={styles.stickyWhatsapp}>WhatsApp</a>
       </div>
+
+      {/* JSON-LD Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": `CamHarbor ${capitalize(service)} ${capitalize(locality)}`,
+            "description": content.heroSubtitle,
+            "url": `https://camharbor.com/security/${service}/${city.toLowerCase()}/${locality.toLowerCase().replace(/ /g, '-')}`,
+            "telephone": "+918766203976",
+            "priceRange": "₹₹",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": locality,
+              "addressRegion": city,
+              "addressCountry": "IN"
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": locality
+            },
+            "image": [
+              "https://camharbor.com/og-image.jpg"
+            ]
+          })
+        }}
+      />
     </main>
   )
 }
