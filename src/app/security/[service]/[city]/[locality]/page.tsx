@@ -1,10 +1,9 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
 import { generateSecurityContent } from '@/lib/content-generator' // New import
 import LocalAdvantage from '@/components/security/LocalAdvantage'
 import styles from './page.module.css'
 
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ')
+const capitalize = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ') : '')
 
 type Props = {
   params: {
@@ -15,13 +14,13 @@ type Props = {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const service = capitalize(params.service)
-  const city = capitalize(params.city)
-  const locality = capitalize(params.locality)
+  const service = capitalize(params?.service)
+  const city = capitalize(params?.city)
+  const locality = capitalize(params?.locality)
   
   return {
-    title: `Secure Your Home in ${locality} | ${service} Experts`,
-    description: `24/7 ${service} & Surveillance in ${locality}, ${city}. Rapid response security teams, advanced threat detection, and seamless installation.`,
+    title: `${service} in ${locality}, ${city} — CCTV Security`,
+    description: `Professional ${service.toLowerCase()} in ${locality}, ${city}. Same-day visits, expert technicians, and transparent pricing.`,
   }
 }
 
