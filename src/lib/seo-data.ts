@@ -260,6 +260,34 @@ export const INDUSTRIES = [
   'E-commerce Warehouses'
 ];
 
+export const BRANDS = [
+  'Hikvision',
+  'CP Plus',
+  'Dahua',
+  'Honeywell',
+  'Bosch',
+  'Panasonic',
+  'Godrej',
+  'Samsung',
+  'Sony',
+  'Tiandy',
+  'Uniview',
+  'Ezviz'
+];
+
+export const REPAIR_ISSUES = [
+  'camera-not-working',
+  'no-signal',
+  'blur-image',
+  'recording-issue',
+  'mobile-view-setup',
+  'dvr-hard-disk-replacement',
+  'password-reset',
+  'online-configuration',
+  'cable-repair',
+  'power-supply-repair'
+];
+
 export interface IndustryContent {
   heroImage: string;
   description: string;
