@@ -1,0 +1,67 @@
+.container {
+  padding: 4rem 1rem;
+  background: var(--bg-light);
+  overflow: hidden;
+}
+
+.heading {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 3rem;
+  font-family: var(--font-outfit);
+}
+
+.carouselWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.carousel {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  padding: 1rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+/* Hide scrollbar for cleaner look */
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  min-width: 300px;
+  background: var(--white);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+}
+
+.reviewText {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.reviewer {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.location {
+  color: var(--accent-color);
+  font-weight: 500;
+}
+
+.stars {
+  color: #fbbf24; /* Amber 400 */
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}

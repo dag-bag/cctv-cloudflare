@@ -332,3 +332,87 @@ export function generateBrandContent(service: string, locality: string, city: st
     ]
   };
 }
+
+// Generate security-service focused content (Unique from standard installation)
+export function generateSecurityContent(service: string, locality: string, city: string) {
+  const category = getServiceCategory(service);
+  
+  return {
+    heroTitle: `Advanced ${service} Solutions in ${locality}`,
+    heroSubtitle: `Protecting ${locality} homes and businesses with state-of-the-art security technology. 24/7 surveillance, remote monitoring, and rapid response teams serving ${city}.`,
+    
+    sections: [
+      {
+        title: `Comprehensive Security for ${locality} Properties`,
+        content: `In today's world, security is not just about installation; it's about peace of mind. Our ${service.toLowerCase()} services in ${locality} are designed to provide proactive threat detection and deterrence. Unlike standard installations, we focus on strategic placement and intelligent configuration.`,
+        points: [
+          `AI-Powered Threat Detection`,
+          `Night Vision & Motion Alerts`,
+          `Cloud & Local Storage redundancy`,
+          `Vandal-proof hardware for ${locality} environments`,
+          `Integrated mobile command center app`
+        ]
+      },
+      {
+        title: `The CamHarbor Security Protocols`,
+        content: `We don't just install cameras; we implement a security layer around your property in ${locality}. Our 4-Stage Security Protocol includes:`,
+        steps: [
+          {
+            number: 1,
+            title: 'Vulnerability Assessment',
+            description: `We analyze your ${locality} property for blind spots, entry points, and lighting conditions to design a breach-proof layout.`
+          },
+          {
+            number: 2,
+            title: 'Strategic Deployment',
+            description: `Cameras and sensors are mounted at optimal angles to ensure 100% coverage of critical zones.`
+          },
+          {
+            number: 3,
+            title: 'Network Hardening',
+            description: `We secure your CCTV network against cyber threats, ensuring your private footage stays private.`
+          },
+          {
+            number: 4,
+            title: 'Active Deterrence Setup',
+            description: `Configuring alarms and strobes to warn off intruders before they can cause damage.`
+          }
+        ]
+      },
+      {
+        title: `Why ${locality} Residents Trust Our Security`,
+        content: `We understand the specific security challenges in ${locality}, ${city}. Our local presence means we are your neighbors, always ready to assist.`,
+        points: [
+          `Under 30-minute rapid response time in ${locality}`,
+          `Zero-cost travel and visitation fees`,
+          `Dedicated support team for ${city} region`,
+          `Preventative maintenance checks every 6 months`
+        ]
+      }
+    ],
+    
+    localContext: {
+      title: `Securing ${locality} - One Building at a Time`,
+      content: `From residential apartments to commercial hubs in ${locality}, our ${service.toLowerCase()} systems act as a vigilant guardian. Join hundreds of safe and secure families in ${city} who chose CamHarbor.`
+    },
+    
+    faqAdditions: [
+      {
+        question: `How does your ${service} improve security in ${locality}?`,
+        answer: `Our systems go beyond recording. We set up active alerts that notify you instantly of suspicious activity in ${locality}, allowing you to act before an incident occurs.`
+      },
+      {
+        question: `Can I view my ${locality} property while traveling?`,
+        answer: `Absolutely. Our secured encrypted cloud link lets you monitor your ${locality} premises from anywhere in the world on your smartphone.`
+      },
+      {
+        question: `Are your cameras weather-proof for ${city} weather?`,
+        answer: `Yes, all our outdoor units installed in ${locality} are IP67 rated, guaranteed to withstand ${city}'s heat, rain, and dust.`
+      },
+      {
+        question: `Do you offer annual maintenance in ${locality}?`,
+        answer: `We offer comprehensive AMC packages for ${locality} clients, ensuring your security grid is always active and up to date.`
+      }
+    ]
+  };
+}

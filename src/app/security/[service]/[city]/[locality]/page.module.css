@@ -1,0 +1,362 @@
+.main {
+  background: #f8fafc;
+  padding-bottom: 60px;
+}
+
+.hero {
+  background: var(--primary-color); /* Deep slate */
+  color: var(--white);
+  padding: 4rem 1rem;
+  background-image: linear-gradient(to right, #0f172a, #1e293b);
+}
+
+.heroContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .heroContent {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.heroText {
+  flex: 1;
+  max-width: 650px;
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .heroText {
+    text-align: left;
+  }
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 900px) {
+  .heroButtons {
+    justify-content: flex-start;
+  }
+}
+
+.callBtn, .whatsappBtn {
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.2s;
+}
+
+.callBtn {
+  background: var(--accent-color);
+  color: var(--white);
+  box-shadow: 0 4px 14px 0 rgba(0,118,255,0.39);
+}
+
+.whatsappBtn {
+  background: transparent;
+  border: 2px solid #25D366;
+  color: #25D366;
+}
+
+.whatsappBtn:hover {
+  background: #25D366;
+  color: var(--white);
+}
+
+.heroCard {
+  background: rgba(255, 255, 255, 0.1); /* Glassmorphism attempt */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  width: 100%;
+  max-width: 380px;
+}
+
+.cardHeader h3 {
+  color: #fbbf24; /* Amber for alert/status */
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.bigCallBtn {
+  display: block;
+  background: #dc2626; /* Red for urgent action */
+  color: var(--white);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 6px rgba(220, 38, 38, 0.4);
+  transition: transform 0.2s;
+}
+
+.bigCallBtn:hover {
+  transform: scale(1.02);
+  background: #b91c1c;
+}
+
+/* Content */
+.contentSection {
+  max-width: 900px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+}
+
+.textBlock {
+  margin-bottom: 4rem;
+}
+
+.subHeader {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 1.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.subHeader::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 50px;
+  height: 4px;
+  background: var(--accent-color);
+  border-radius: 2px;
+}
+
+.paragraph {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.pointsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.pointCard {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  border: 1px solid #e2e8f0;
+}
+
+.icon {
+  font-size: 1.5rem;
+}
+
+.stepsTimeline {
+  border-left: 3px solid #e2e8f0;
+  padding-left: 2rem;
+  margin-top: 2rem;
+}
+
+.stepItem {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.stepNumber {
+  position: absolute;
+  left: -2.9rem; /* Adjust based on padding/border */
+  width: 30px;
+  height: 30px;
+  background: var(--accent-color);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border: 4px solid #f8fafc; /* Create gap effect */
+}
+
+.stepContent strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.stepContent p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* FAQ */
+.faqSection {
+  background: var(--white);
+  padding: 4rem 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.faqTitle {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2rem;
+  color: var(--primary-color);
+}
+
+.faqGrid {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+}
+
+.faqItem {
+  background: #f8fafc;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.faqItem h3 {
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.faqItem p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Map */
+.mapSection {
+  padding: 4rem 1rem;
+  text-align: center;
+  background: #0f172a;
+  color: var(--white);
+}
+
+.mapTitle {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.mapContainer {
+  height: 300px;
+  background: #1e293b;
+  border-radius: var(--radius-lg);
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #334155;
+}
+
+.pin {
+  background: #ef4444;
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+}
+
+.radarEffect {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  border-radius: 50%;
+  animation: radar 2s infinite;
+}
+
+@keyframes radar {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.mapSubtitle {
+  color: #94a3b8;
+}
+
+/* Sticky Mobile */
+.stickyMobile {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.stickyCall, .stickyWhatsapp {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.stickyCall {
+  background: #dc2626;
+}
+
+.stickyWhatsapp {
+  background: #25D366;
+}
+
+@media (min-width: 768px) {
+  .stickyMobile {
+    display: none;
+  }
+}

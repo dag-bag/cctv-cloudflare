@@ -1,64 +1,83 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
-import { SERVICES, CITIES, createSlug } from '@/lib/seo-data'
-import { getServiceCategory } from '@/lib/content-generator'
+import { generateSecurityContent } from '@/lib/content-generator'
+import UrgencyBanner from '@/components/security/UrgencyBanner'
+import TechSpecs from '@/components/security/TechSpecs'
+import ProcessTimeline from '@/components/security/ProcessTimeline'
+import FAQ from '@/components/security/FAQ'
+import styles from './page.module.css'
 
-type Props = { params: Promise<{ service: string }> }
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ')
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await params
-  const s = SERVICES.find(x => createSlug(x) === p.service) || p.service
-  return {
-    title: `${s} | Select City`,
-    description: `Choose your city to view locality coverage for ${s.toLowerCase()}. Fast scheduling and certified technicians.`,
-    alternates: { canonical: `https://www.camharbor.in/security/${p.service}` },
-    openGraph: { title: `${s} | Select City`, description: `Cities for ${s.toLowerCase()}`, type: 'website', url: `https://www.camharbor.in/security/${p.service}` }
+type Props = {
+  params: {
+    service: string
   }
 }
 
-export default async function Page({ params }: Props) {
-  const p = await params
-  const serviceName = SERVICES.find(x => createSlug(x) === p.service) || p.service
-  const category = getServiceCategory(serviceName)
-  const intro = category === 'cctv' ? 'Deploy camera systems with clean wiring, remote view, and recording retention.' : category === 'lock' ? 'Install digital locks and access control for secure, convenient entry.' : category === 'dvr' ? 'Configure recording, storage, and uptime for reliable evidence capture.' : 'Professional setup and support by vetted experts.'
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const service = capitalize(params.service)
+  
+  return {
+    title: `${service} Security Services | 24/7 Protection`,
+    description: `Professional ${service} by CamHarbor. Advanced threat detection, cloud storage, and certified installation. Secure your property with the best.`,
+  }
+}
+
+export default function SecurityServicePage({ params }: Props) {
+  const { service } = params
+  
+  // Generating content for a generic "City" context since this is the service overview
+  const content = generateSecurityContent(capitalize(service), "Your Property", "Delhi NCR") 
+
   return (
-    <main>
-      <section>
-        <h1>{serviceName} across Delhi NCR</h1>
-        <p>{intro}</p>
-        <p>Choose your city to explore locality coverage, technical details, and book appointments for {serviceName.toLowerCase()}.</p>
-        <div>
-          <a href="tel:+918766203976">Call Now</a> | <a href="https://wa.me/918766203976">WhatsApp</a>
+    <main className={styles.main}>
+      <UrgencyBanner />
+      
+      <section className={styles.hero}>
+        <div className={styles.heroOverlay}></div>
+        <div className={styles.heroContent}>
+           <h1 className={styles.heroTitle}>Professional {capitalize(service)} Services</h1>
+           <p className={styles.heroSubtitle}>Secure your property with high-quality {capitalize(service)}. Expert installation and support.</p>
+           <div className={styles.heroButtons}>
+              <Link href="tel:+918766203976" className={styles.primaryBtn}>Call Now</Link>
+           </div>
         </div>
       </section>
-      <section>
-        <h2>Select City</h2>
-        <ul>
-          {CITIES.map((city) => (
-            <li key={city}><Link href={`/security/${p.service}/${createSlug(city)}`}>{city}</Link></li>
-          ))}
-        </ul>
+
+      {/* Tech Specs */}
+      <TechSpecs />
+
+      {/* Unique Security Protocol Section from Generator */}
+      <section className={styles.citiesSection}>
+        <h2 className={styles.sectionTitle}>Our Security Protocol</h2>
+        <div className={styles.featuresGrid}>
+           {content.sections[1].steps?.map((step, i) => (
+             <div key={i} className={styles.featureCard}>
+               <strong>{step.title}</strong>
+               <p>{step.description}</p>
+             </div>
+           ))}
+        </div>
       </section>
-      <section>
-        <h2>FAQs</h2>
-        <article>
-          <h3>Is remote access included?</h3>
-          <p>Yes, secure mobile view setup is provided where applicable.</p>
-        </article>
-        <article>
-          <h3>Do you support warranty claims?</h3>
-          <p>We assist with brand warranty and offer workmanship warranty.</p>
-        </article>
+
+      {/* Process */}
+      <ProcessTimeline />
+
+      {/* FAQ */}
+      <FAQ />
+
+      {/* Cities Links */}
+      <section className={styles.citiesSection}>
+        <h2 className={styles.sectionTitle}>We Serve Major Cities</h2>
+        <div className={styles.citiesGrid}>
+           {['Delhi', 'Gurgaon', 'Noida'].map(city => (
+             <Link key={city} href={`/security/${service}/${city.toLowerCase()}`} className={styles.cityLink}>
+               {capitalize(service)} in {city}
+             </Link>
+           ))}
+        </div>
       </section>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([
-            { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.camharbor.in' }, { '@type': 'ListItem', position: 2, name: 'Security', item: 'https://www.camharbor.in/security' }, { '@type': 'ListItem', position: 3, name: serviceName, item: `https://www.camharbor.in/security/${p.service}` } ] },
-            { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: CITIES.map((city, i) => ({ '@type': 'ListItem', position: i + 1, name: city, url: `https://www.camharbor.in/security/${p.service}/${createSlug(city)}` })) }
-          ])
-        }}
-      />
     </main>
   )
 }

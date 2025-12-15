@@ -1,0 +1,68 @@
+.banner {
+  background: #fef2f2; /* Light red/rose bg for urgency */
+  border-bottom: 1px solid #fecaca;
+  padding: 0.75rem 1rem;
+  color: #991b1b; /* Dark red text */
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.pulseContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pulse {
+  width: 10px;
+  height: 10px;
+  background-color: #ef4444;
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.link {
+  color: #b91c1c;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.link:hover {
+  color: #991b1b;
+}
+
+@media (max-width: 600px) {
+  .content {
+    justify-content: center;
+    text-align: center;
+  }
+}
