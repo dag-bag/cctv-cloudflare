@@ -4,6 +4,8 @@ import { Metadata } from 'next';
 import { CITIES, LOCALITIES, createSlug } from '@/lib/seo-data';
 import styles from '../../../[slug]/page.module.css';
 
+export const runtime = 'edge';
+
 
 
 type Props = { params: Promise<{ issue: string; city: string }> };

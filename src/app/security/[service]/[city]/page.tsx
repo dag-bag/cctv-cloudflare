@@ -6,6 +6,8 @@ import { generateSecurityContent } from '@/lib/content-generator'
 import UrgencyBanner from '@/components/security/UrgencyBanner'
 import styles from './page.module.css'
 
+export const runtime = 'edge';
+
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ')
 
 type Props = {

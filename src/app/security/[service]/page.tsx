@@ -9,6 +9,8 @@ import ProcessTimeline from '@/components/security/ProcessTimeline'
 import FAQ from '@/components/security/FAQ'
 import styles from './page.module.css'
 
+export const runtime = 'edge';
+
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, ' ')
 
 type Props = {
