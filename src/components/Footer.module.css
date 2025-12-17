@@ -2,8 +2,22 @@
   background: #020617;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   padding: 4rem 1.5rem 2rem;
-  color: #94a3b8;
+  color: #cbd5e1;
   font-family: var(--font-inter), sans-serif;
+}
+
+.link {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #94a3b8;
 }
 
 .container {

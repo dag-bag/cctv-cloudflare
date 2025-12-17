@@ -103,7 +103,7 @@
 }
 
 .link {
-  color: #94a3b8;
+  color: #e2e8f0;
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -770,7 +770,7 @@
 .secureText {
   text-align: center;
   font-size: 0.875rem;
-  color: #64748b;
+  color: #cbd5e1;
   margin-top: 1rem;
   display: flex;
   align-items: center;

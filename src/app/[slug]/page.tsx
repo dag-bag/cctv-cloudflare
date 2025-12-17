@@ -192,7 +192,7 @@ export default async function SlugPage({ params }: Props) {
             <p className={styles.subtitle}>{data.heroSubtitle}</p>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
               <a href="tel:+918766203976" aria-label={`Call for ${service} in ${locality}`} className={styles.ctaButton}>Call: +91-87662-03976</a>
-              <a href="https://wa.me/918766203976" aria-label={`WhatsApp for ${service} in ${locality}`} className={styles.ctaButton} style={{ background: '#10b981' }}>WhatsApp Us</a>
+              <a href="https://wa.me/918766203976" aria-label={`WhatsApp for ${service} in ${locality}`} className={styles.ctaButton} style={{ background: '#059669' }}>WhatsApp Us</a>
             </div>
           </div>
         </header>
