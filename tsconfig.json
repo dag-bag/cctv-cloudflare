@@ -1,6 +1,6 @@
 {
 	"compilerOptions": {
-		"target": "es2024",
+		"target": "es2022",
 		"lib": ["dom", "dom.iterable", "esnext"],
 		"allowJs": true,
 		"skipLibCheck": true,
@@ -21,10 +21,8 @@
 		"paths": {
 			"@/*": ["./src/*"]
 		},
-		"types": [
+	"types": [
 			"./cloudflare-env.d.ts",
-			"./cloudflare-env.d.ts",
-			"node",
 			"node"
 		]
 	},
