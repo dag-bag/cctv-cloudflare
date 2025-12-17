@@ -185,15 +185,7 @@ export default async function SlugPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />
         <header className={styles.hero}>
           <div className={styles.heroBackground}>
-            <Image
-              src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=2070&auto=format&fit=crop"
-              alt={`${service} in ${locality}, ${city}`}
-              fill
-              priority
-              quality={85}
-              sizes="100vw"
-              style={{ objectFit: "cover" }}
-            />
+{/* CSS Background Pattern */}
           </div>
           <div className={styles.heroContent}>
             <h1 className={styles.title}>{data.heroTitle}</h1>

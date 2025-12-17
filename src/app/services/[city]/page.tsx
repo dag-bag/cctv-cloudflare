@@ -114,14 +114,7 @@ export default async function CityPage({ params }: Props) {
       {/* Hero Section */}
       <header className={styles.hero}>
         <div className={styles.heroBackground}>
-          <Image
-            src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=2070&auto=format&fit=crop"
-            alt={`CCTV Installation and Security Services in ${city}`}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: 'cover', opacity: 0.15 }}
-          />
+{/* CSS Background Pattern */}
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>

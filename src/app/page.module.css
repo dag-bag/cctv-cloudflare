@@ -8,20 +8,26 @@
 }
 
 /* Hero Section */
+/* Hero Section */
 .hero {
   position: relative;
   padding: 8rem 1.5rem 6rem;
   text-align: center;
-  background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 100%);
+  background-color: #0b1121;
+  background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0b1121 70%);
   overflow: hidden;
 }
 
 .heroBackground {
   position: absolute;
   inset: 0;
-  opacity: 0.15;
-  mix-blend-mode: overlay;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
   z-index: 0;
+  pointer-events: none;
 }
 
 .heroContent {

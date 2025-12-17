@@ -71,14 +71,7 @@ export default async function RepairPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, faqSchema, localBusinessSchema, serviceSchema]) }} />
       <header className={styles.hero}>
         <div className={styles.heroBackground}>
-          <Image
-            src="https://images.unsplash.com/photo-1606220280722-06c6cc8dd2d8?q=80&w=1200&auto=format&fit=crop"
-            alt={`CCTV repair service for ${issue.replace(/-/g,' ')} in ${locality}, ${city}`}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: 'cover', opacity: 0.15 }}
-          />
+{/* CSS Background Pattern */}
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>{issue.replace(/-/g,' ')} Repair in <span className={styles.highlight}>{locality}</span>, {city}</h1>

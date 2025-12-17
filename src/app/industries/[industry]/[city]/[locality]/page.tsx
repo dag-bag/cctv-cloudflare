@@ -61,14 +61,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<P
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, localBusinessSchema]) }} />
       <header className={styles.hero}>
         <div className={styles.heroBackground}>
-          <Image
-            src={content.heroImage}
-            alt={`${industry} CCTV solutions in ${locality}, ${city}`}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: 'cover', opacity: 0.15 }}
-          />
+{/* CSS Background Pattern */}
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>{industry} in <span className={styles.highlight}>{locality}</span>, {city}</h1>

@@ -15,16 +15,7 @@ export default function ContactUs() {
     <div className={styles.container}>
       <header className={styles.hero} style={{ minHeight: "40vh" }}>
         <div className={styles.heroBackground}>
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              backgroundColor: "#1e293b",
-            }}
-          />
+{/* CSS Background Pattern */}
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.mainHeading}>Contact Us</h1>

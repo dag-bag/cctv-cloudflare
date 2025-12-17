@@ -95,14 +95,7 @@ export default async function BrandPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbSchema, localBusinessSchema, serviceSchema, productSchema, faqSchema]) }} />
       <header className={styles.hero}>
         <div className={styles.heroBackground}>
-          <Image
-            src="https://images.unsplash.com/photo-1517511620798-cec17d1bb8ea?q=80&w=1200&auto=format&fit=crop"
-            alt={`${brand} CCTV and security installation in ${locality}, ${city}`}
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: 'cover', opacity: 0.15 }}
-          />
+{/* CSS Background Pattern */}
         </div>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>{brand} Installation in <span className={styles.highlight}>{locality}</span>, {city}</h1>
