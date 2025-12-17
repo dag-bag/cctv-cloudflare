@@ -124,15 +124,19 @@
   }
 }
 
-.logoWrap {
-  display: inline-flex;
+.logoWrapper {
+  display: flex;
   align-items: center;
 }
 
-.desktopLogo { display: inline; }
-.mobileLogo { display: none; }
+.logoImage {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
 
 @media (max-width: 768px) {
-  .desktopLogo { display: none; }
-  .mobileLogo { display: inline; }
+  .logoImage {
+    height: 32px;
+  }
 }
