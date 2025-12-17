@@ -216,7 +216,7 @@ export default async function SecurityLocalityPage(props: Props) {
             "@type": "LocalBusiness",
             "name": `CamHarbor ${capitalize(service)} ${capitalize(locality)}`,
             "description": content.heroSubtitle,
-            "url": `https://camharbor.com/security/${service}/${city.toLowerCase()}/${locality.toLowerCase().replace(/ /g, '-')}`,
+            "url": `https://www.camharbor.in/security/${service}/${city.toLowerCase()}/${locality.toLowerCase().replace(/ /g, '-')}`,
             "telephone": "+918766203976",
             "priceRange": "₹₹",
             "address": {
@@ -230,8 +230,15 @@ export default async function SecurityLocalityPage(props: Props) {
               "name": locality
             },
             "image": [
-              "https://camharbor.com/og-image.jpg"
-            ]
+              "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200&auto=format&fit=crop"
+            ],
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.8",
+              "reviewCount": "240",
+              "bestRating": "5",
+              "worstRating": "1"
+            }
           })
         }}
       />

@@ -75,11 +75,13 @@ export default async function BrandPage({ params }: Props) {
     '@context': 'https://schema.org', '@type': 'Product',
     'name': `${brand} CCTV Packages`,
     'brand': { '@type': 'Brand', 'name': brand },
+    'image': 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200',
+    'title': `${brand} CCTV Packages`,
     'offers': [
-      { '@type': 'Offer', 'name': '2 Camera Package', 'price': '8999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
-      { '@type': 'Offer', 'name': '4 Camera Package', 'price': '14999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
-      { '@type': 'Offer', 'name': '8 Camera Package', 'price': '29999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' },
-      { '@type': 'Offer', 'name': 'NVR/DVR Configuration', 'price': '1999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock' }
+      { '@type': 'Offer', 'name': '2 Camera Package', 'price': '8999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': `https://www.camharbor.in/brands/${brand}/${citySlug}/${localitySlug}` },
+      { '@type': 'Offer', 'name': '4 Camera Package', 'price': '14999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': `https://www.camharbor.in/brands/${brand}/${citySlug}/${localitySlug}` },
+      { '@type': 'Offer', 'name': '8 Camera Package', 'price': '29999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': `https://www.camharbor.in/brands/${brand}/${citySlug}/${localitySlug}` },
+      { '@type': 'Offer', 'name': 'NVR/DVR Configuration', 'price': '1999', 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': `https://www.camharbor.in/brands/${brand}/${citySlug}/${localitySlug}` }
     ]
   };
 

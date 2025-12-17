@@ -52,18 +52,41 @@ export default async function RepairPage({ params }: Props) {
 
   const localBusinessSchema = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness',
-    'name': 'CamHarbor - CCTV Repair', 'telephone': '+91-8766203976',
+    'name': 'CamHarbor - CCTV Repair', 
+    'telephone': '+91-8766203976',
+    'image': 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200&auto=format&fit=crop',
+    'url': `https://www.camharbor.in/repairs/${issue}/${citySlug}/${localitySlug}`,
+    'priceRange': '₹₹',
     'areaServed': { '@type': 'City', 'name': `${locality}, ${city}` },
-    'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.9', 'reviewCount': '500' }
+    'aggregateRating': { 
+      '@type': 'AggregateRating', 
+      'ratingValue': '4.9', 
+      'reviewCount': '500',
+      'bestRating': '5',
+      'worstRating': '1'
+    }
   };
 
   const serviceSchema = {
     '@context': 'https://schema.org', '@type': 'Service',
     'name': `${issue.replace(/-/g,' ')} Repair`,
-    'provider': { '@type': 'LocalBusiness', 'name': 'CamHarbor' },
+    'provider': { '@type': 'LocalBusiness', 'name': 'CamHarbor', 'image': 'https://images.unsplash.com/photo-1557597774-9d273605dfa9' },
     'areaServed': { '@type': 'Place', 'name': `${locality}, ${city}` },
-    'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.7', 'reviewCount': '340' },
-    'offers': { '@type': 'AggregateOffer', 'priceCurrency': 'INR', 'lowPrice': 499, 'highPrice': 4999, 'offerCount': 3 }
+    'aggregateRating': { 
+      '@type': 'AggregateRating', 
+      'ratingValue': '4.7', 
+      'reviewCount': '340',
+      'bestRating': '5',
+      'worstRating': '1'
+    },
+    'offers': { 
+      '@type': 'AggregateOffer', 
+      'priceCurrency': 'INR', 
+      'lowPrice': 499, 
+      'highPrice': 4999, 
+      'offerCount': 3,
+      'availability': 'https://schema.org/InStock'
+    }
   };
 
   return (
