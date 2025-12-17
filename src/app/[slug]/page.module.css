@@ -103,9 +103,11 @@
 }
 
 .link {
-  color: #e2e8f0;
-  text-decoration: none;
+  color: #cbd5e1;
+  text-decoration: underline;
   transition: color 0.2s;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 .link:hover {
@@ -770,7 +772,7 @@
 .secureText {
   text-align: center;
   font-size: 0.875rem;
-  color: #cbd5e1;
+  color: #e2e8f0;
   margin-top: 1rem;
   display: flex;
   align-items: center;

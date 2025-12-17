@@ -305,7 +305,7 @@ export default async function SlugPage({ params }: Props) {
               <p className={styles.text} style={{ maxWidth: '700px', margin: '0 auto 2rem' }}>Contact us for a free consultation and quote for {service.toLowerCase()} in {locality}.</p>
             <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
               <a href="tel:+918766203976" aria-label={`Call now for ${service} in ${locality}`} className={styles.ctaButton}>Call Now: +91-87662-03976</a>
-              <a href="https://wa.me/918766203976" aria-label={`WhatsApp now for ${service} in ${locality}`} className={styles.ctaButton} style={{ background: '#10b981' }}>WhatsApp Us</a>
+              <a href="https://wa.me/918766203976" aria-label={`WhatsApp now for ${service} in ${locality}`} className={styles.ctaButton} style={{ background: '#059669' }}>WhatsApp Us</a>
             </div>
             </section>
           </div>
