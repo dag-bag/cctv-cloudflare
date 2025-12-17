@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import ServiceGrid from '@/components/security/ServiceGrid'
 import TrustSignals from '@/components/security/TrustSignals'
 import { SERVICES, createSlug } from '@/lib/seo-data'

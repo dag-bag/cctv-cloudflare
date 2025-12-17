@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { REPAIR_ISSUES } from '@/lib/seo-data'
 import styles from '../page.module.css'
 

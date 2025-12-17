@@ -1,6 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BUSINESS_CONFIG } from "@/config/business";
 import CTAButtons from "@/components/CTAButtons";
 import styles from "@/app/page.module.css"; // Reusing existing styles for consistency

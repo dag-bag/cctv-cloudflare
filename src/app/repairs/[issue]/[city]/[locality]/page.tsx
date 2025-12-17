@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/Link';
 import Image from 'next/image';
 import { CITIES, LOCALITIES, createSlug } from '@/lib/seo-data';
 import styles from '../../../../[slug]/page.module.css';

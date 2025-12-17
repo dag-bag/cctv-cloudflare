@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/Link';
 import { BUSINESS_CONFIG } from '@/config/business';
 import styles from './Header.module.css';
 

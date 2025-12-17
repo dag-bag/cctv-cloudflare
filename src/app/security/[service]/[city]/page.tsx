@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { notFound } from 'next/navigation'
 import localitiesData from '@/data/localities.json'
 import { generateSecurityContent } from '@/lib/content-generator'

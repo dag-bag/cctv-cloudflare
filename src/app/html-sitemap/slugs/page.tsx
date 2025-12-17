@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/Link'
 import { generateQuerySlugs } from '@/lib/seo-data'
 import styles from '../page.module.css'
 
