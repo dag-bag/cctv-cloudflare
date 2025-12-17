@@ -4,12 +4,8 @@ import Image from "next/image";
 import { CITIES, LOCALITIES, SERVICES, createSlug } from "@/lib/seo-data";
 import { BUSINESS_CONFIG } from "@/config/business";
 import CTAButtons from "@/components/CTAButtons";
-import dynamic from "next/dynamic";
+import FloatingCTA from "@/components/FloatingCTA";
 import styles from "./page.module.css";
-
-const FloatingCTA = dynamic(() => import("@/components/FloatingCTA"), {
-  ssr: false,
-});
 
 // Metadata for homepage
 export const metadata: Metadata = {
