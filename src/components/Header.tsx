@@ -1,32 +1,44 @@
 import Link from '@/components/Link';
+import { getImageProps } from 'next/image';
 import { BUSINESS_CONFIG } from '@/config/business';
 import styles from './Header.module.css';
 
 export default function Header() {
+  const common = { alt: BUSINESS_CONFIG.name, priority: true };
+  
+  const {
+    props: { srcSet: desktopSrcSet, ...rest },
+  } = getImageProps({
+    ...common,
+    width: 160,
+    height: 40,
+    src: '/logo/desktop.webp',
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({
+    ...common,
+    width: 40,
+    height: 40,
+    src: '/logo/mobile.webp',
+  });
+
   return (
     <header className={styles.header}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo}>
-         <picture>
-        {/* Mobile version */}
-        <source
-          media="(max-width: 768px)"
-          srcSet="/logo/mobile.webp"
-          type="image/webp"
-        />
-
-        {/* Desktop version D */}
-        <img
-          src="/logo/desktop.webp"
-          alt={BUSINESS_CONFIG.name}
-          className={styles.logoImage}
-          width="160"
-          height="40"
-          decoding="async"
-          loading="eager"
-          fetchPriority="high"
-        />
-      </picture>
+        <div className={styles.logoWrapper}>
+          <picture>
+            <source media="(max-width: 768px)" srcSet={mobileSrcSet} />
+            <source media="(min-width: 769px)" srcSet={desktopSrcSet} />
+            <img 
+              {...rest} 
+              className={styles.logoImage} 
+              alt={BUSINESS_CONFIG.name}
+            />
+          </picture>
+        </div>
         </Link>
         
         <nav className={styles.nav}>
