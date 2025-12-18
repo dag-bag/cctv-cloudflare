@@ -109,6 +109,7 @@ export const SERVICES = [
   "CCTV Blur Image Fix",
   "CCTV Recording Issue",
   "CCTV Mobile View Setup",
+  "Mobile View Setup",
   "DVR Hard Disk Replacement",
   "CCTV Camera Shifting",
   "CCTV AMC Service",
@@ -151,6 +152,7 @@ export const SERVICES = [
   "Schlage Lock Installation",
 
   "DVR Configuration",
+  "DVR/NVR Configuration",
   "NVR Configuration",
   "CCTV Remote View Setup",
   "DVR HDD Installation",
@@ -159,6 +161,7 @@ export const SERVICES = [
   "DVR Password Recovery",
   "CCTV Recording Issue Fix",
   "CCTV Connectivity Fix",
+  "Cable Replacement",
   "4 Channel DVR Setup",
   "8 Channel DVR Setup",
   "16 Channel DVR Setup",

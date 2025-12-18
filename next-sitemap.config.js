@@ -249,7 +249,7 @@ module.exports = {
   robotsTxtOptions: {
     policies: [
       { userAgent: '*', allow: '/' },
-      { userAgent: '*', disallow: ['/api/', '/admin/'] },
+      { userAgent: '*', disallow: ['/api/', '/admin/' ,'/industries/'] },
     ],
   },
   sitemapSize: 20000,
