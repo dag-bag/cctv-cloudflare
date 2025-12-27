@@ -248,73 +248,44 @@ module.exports = {
   generateRobotsTxt: true,
   robotsTxtOptions: {
     policies: [
-      { userAgent: '*', allow: '/' },
-      { userAgent: '*', disallow: ['/api/', '/admin/' ,'/industries/'] },
+      { userAgent: '*', allow: ['/services'] },
+      { userAgent: '*', disallow: ['/', '/api/', '/admin/', '/brands', '/brands/', '/brands/*', '/industries', '/industries/*', '/security', '/security/*', '/repairs', '/repairs/*', '/html-sitemap', '/html-sitemap/*', '/contact-us', '/privacy-policy'] },
     ],
   },
   sitemapSize: 20000,
-  exclude: ['/server-sitemap.xml'], // Exclude server-side sitemap if any
+  exclude: [
+    '/server-sitemap.xml',
+    '/',
+    '/_not-found',
+    '/[slug]',
+    '/brands',
+    '/brands*',
+    '/industries',
+    '/industries*',
+    '/security',
+    '/security*',
+    '/repairs',
+    '/repairs*',
+    '/html-sitemap',
+    '/html-sitemap*',
+    '/contact-us',
+    '/privacy-policy',
+  ],
+  transform: async (config, path) => {
+    if (!path.startsWith('/services')) return null;
+    return {
+      loc: path,
+      changefreq: 'weekly',
+      priority: 0.7,
+      lastmod: new Date().toISOString(),
+    };
+  },
   additionalPaths: async (config) => {
     const result = [];
-
-    // Index pages
-    
     result.push({ loc: `/services`, changefreq: 'weekly', priority: 0.8, lastmod: new Date().toISOString() });
-    result.push({ loc: `/security`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
-    result.push({ loc: `/brands`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
-    result.push({ loc: `/repairs`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
-    result.push({ loc: `/industries`, changefreq: 'weekly', priority: 0.6, lastmod: new Date().toISOString() });
-
-    // Brand pages (cities list)
-    for (const brand of BRANDS) {
-      const brandSlug = createSlug(brand);
-      result.push({ loc: `/brands/${brandSlug}`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
-    }
-
-    // Repair issue pages (cities list)
-    for (const issue of REPAIR_ISSUES) {
-      result.push({ loc: `/repairs/${issue}`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
-    }
-
-    // Industry pages (cities list)
-    for (const ind of INDUSTRIES) {
-      const indSlug = createSlug(ind);
-      result.push({ loc: `/industries/${indSlug}`, changefreq: 'weekly', priority: 0.7, lastmod: new Date().toISOString() });
-    }
-
-    // 1. Service Index Pages
-    for (const service of SERVICES) {
-      const serviceSlug = createSlug(service);
-      result.push({ loc: `/security/${serviceSlug}`, changefreq: 'weekly', priority: 0.85, lastmod: new Date().toISOString() });
-    }
-
-    // 2. City-level pages per service
     for (const city of CITIES) {
       const citySlug = createSlug(city);
       result.push({ loc: `/services/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
-      for (const service of SERVICES) {
-        const serviceSlug = createSlug(service);
-        result.push({ loc: `/security/${serviceSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
-      }
-
-      // Brand-city pages
-      for (const brand of BRANDS) {
-        const brandSlug = createSlug(brand);
-        result.push({ loc: `/brands/${brandSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.75, lastmod: new Date().toISOString() });
-      }
-
-      // Repair-city pages
-      for (const issue of REPAIR_ISSUES) {
-        result.push({ loc: `/repairs/${issue}/${citySlug}`, changefreq: 'weekly', priority: 0.75, lastmod: new Date().toISOString() });
-      }
-
-      // Industry-city pages
-      for (const ind of INDUSTRIES) {
-        const indSlug = createSlug(ind);
-        result.push({ loc: `/industries/${indSlug}/${citySlug}`, changefreq: 'weekly', priority: 0.75, lastmod: new Date().toISOString() });
-      }
-
-      // 3. Locality Pages per service
       const localities = localitiesData[city] || [];
       for (const locality of localities) {
         const localitySlug = createSlug(locality);
@@ -332,86 +303,9 @@ module.exports = {
             priority: 0.7,
             lastmod: new Date().toISOString(),
           });
-          result.push({
-            loc: `/security/${serviceSlug}/${citySlug}/${localitySlug}`,
-            changefreq: 'monthly',
-            priority: 0.7,
-            lastmod: new Date().toISOString(),
-          });
-        }
-
-        for (const ind of INDUSTRIES) {
-          const indSlug = createSlug(ind);
-          result.push({
-            loc: `/industries/${indSlug}/${citySlug}/${localitySlug}`,
-            changefreq: 'monthly',
-            priority: 0.7,
-            lastmod: new Date().toISOString(),
-          });
-        }
-
-        for (const brand of BRANDS) {
-          const brandSlug = createSlug(brand);
-          result.push({
-            loc: `/brands/${brandSlug}/${citySlug}/${localitySlug}`,
-            changefreq: 'monthly',
-            priority: 0.7,
-            lastmod: new Date().toISOString(),
-          });
-        }
-
-        for (const issue of REPAIR_ISSUES) {
-          result.push({
-            loc: `/repairs/${issue}/${citySlug}/${localitySlug}`,
-            changefreq: 'monthly',
-            priority: 0.7,
-            lastmod: new Date().toISOString(),
-          });
         }
       }
     }
-
-    // 4. Query-Based URLs (Permutations)
-    const topServices = SERVICES.slice(0, 100); // Top 100 services
-    
-    for (const city of CITIES) {
-      const citySlug = createSlug(city);
-      const localities = localitiesData[city] || [];
-      const topLocalities = localities.slice(0, 50); // Top 50 localities per city
-      
-      for (const locality of topLocalities) {
-        const localitySlug = createSlug(locality);
-        
-        for (const service of topServices) {
-          const serviceSlug = createSlug(service);
-          
-          // Pattern 1: service-in-locality-city
-          result.push({
-            loc: `/${serviceSlug}-in-${localitySlug}-${citySlug}`,
-            changefreq: 'monthly',
-            priority: 0.75,
-            lastmod: new Date().toISOString(),
-          });
-          
-          // Pattern 2: service-locality-city
-          result.push({
-            loc: `/${serviceSlug}-${localitySlug}-${citySlug}`,
-            changefreq: 'monthly',
-            priority: 0.75,
-            lastmod: new Date().toISOString(),
-          });
-          
-          // Pattern 3: locality-service
-          result.push({
-            loc: `/${localitySlug}-${serviceSlug}`,
-            changefreq: 'monthly',
-            priority: 0.75,
-            lastmod: new Date().toISOString(),
-          });
-        }
-      }
-    }
-
     return result;
   },
 }

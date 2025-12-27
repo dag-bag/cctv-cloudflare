@@ -1,10 +1,9 @@
 import React from "react";
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { CITIES, LOCALITIES, createSlug } from "../../../lib/seo-data";
-import styles from "../../[slug]/page.module.css"; // Reusing styles
+import styles from "../../_[slug]/page.module.css"; // Reusing styles
 
 export const runtime = "edge";
 // export const dynamic = 'force-static';
@@ -24,7 +23,7 @@ function findOriginalFromSlug(
   return list.find((item) => createSlug(item) === slug);
 }
 
-export default async function ({ params }: Props) {
+export default async function CityPage({ params }: Props) {
   const { city: citySlug } = await params;
   const city = findOriginalFromSlug(citySlug, CITIES);
 

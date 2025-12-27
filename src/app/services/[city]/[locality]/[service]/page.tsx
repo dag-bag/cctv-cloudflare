@@ -11,7 +11,7 @@ import {
   getServiceContent,
   getServiceBySlug,
 } from "../../../../../lib/seo-data";
-import styles from "../../../../[slug]/page.module.css";
+import styles from "../../../../_[slug]/page.module.css";
 import BookingForm from "../../../../../components/BookingFormClient";
 
 export const runtime = 'edge';

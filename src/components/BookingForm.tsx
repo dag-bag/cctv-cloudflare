@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import styles from '../app/[slug]/page.module.css';
+import styles from '../app/_[slug]/page.module.css';
 
 type Props = {
   defaultService: string;

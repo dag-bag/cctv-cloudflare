@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import Link from "@/components/Link";
-import styles from "../[slug]/page.module.css";
+import styles from "../_[slug]/page.module.css";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — CCTV Services Delhi NCR",

@@ -1,12 +1,25 @@
 # *
 User-agent: *
-Allow: /
+Allow: /services
 
 # *
 User-agent: *
+Disallow: /
 Disallow: /api/
 Disallow: /admin/
-Disallow: /industries/
+Disallow: /brands
+Disallow: /brands/
+Disallow: /brands/*
+Disallow: /industries
+Disallow: /industries/*
+Disallow: /security
+Disallow: /security/*
+Disallow: /repairs
+Disallow: /repairs/*
+Disallow: /html-sitemap
+Disallow: /html-sitemap/*
+Disallow: /contact-us
+Disallow: /privacy-policy
 
 # Host
 Host: https://www.camharbor.in

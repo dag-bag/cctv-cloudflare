@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { CITIES, LOCALITIES, SERVICES, createSlug } from '@/lib/seo-data';
 import { generateBrandContent } from '@/lib/content-generator';
 import BookingForm from '../../../../../components/BookingFormClient';
-import styles from '../../../../[slug]/page.module.css';
+import styles from '../../../../_[slug]/page.module.css';
 
 export const runtime = 'edge';
 // export const dynamic = 'force-static';

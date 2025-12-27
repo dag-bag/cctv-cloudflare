@@ -2,75 +2,24 @@ import React from 'react';
 import Link from '@/components/Link';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { CITIES, LOCALITIES, SERVICES, createSlug, generateQuerySlugs } from '../../../lib/seo-data';
+import { CITIES, LOCALITIES, SERVICES, createSlug } from '../../../lib/seo-data';
 import styles from '../../page.module.css';
 
 export const runtime = 'edge';
 
 const ITEMS_PER_PAGE = 1000;
 
-// Helper to generate all routes (same as sitemap.ts but returning objects for display)
+// Helper to generate only services-based routes
 function generateAllLinks() {
   const links: { url: string; label: string; category: string }[] = [];
-  const BRANDS = [
-    'Hikvision','CP Plus','Dahua','Honeywell','Bosch','Panasonic','Godrej','Samsung','Sony','Tiandy','Uniview','Ezviz'
-  ];
-  const REPAIR_ISSUES = [
-    'camera-not-working','no-signal','blur-image','recording-issue','mobile-view-setup','dvr-hard-disk-replacement','password-reset','online-configuration','cable-repair','power-supply-repair'
-  ];
-  const INDUSTRIES = [
-    'Hospitals & Clinics','Schools & Colleges','Restaurants & Cafes','Retail Stores','Warehouses & Manufacturing','Offices & Corporate','Hotels & Guesthouses','Construction Sites','Event Venues & Auditoriums','Housing Societies','Smart Homes','Temples & Religious Places','Transport Hubs','Banks & ATMs','Gyms & Fitness Centers','Parking Lots','Car Dealerships','Co-Working Spaces','Fuel Stations & Petrol Pumps','Salons & Spas','Coaching Centers','Markets & Street Food','IT Parks & Tech Hubs','Wedding Halls & Banquets','Pharmacies & Medical Stores','Jewelry Stores','E-commerce Warehouses'
-  ];
 
   // Top-level indexes
   links.push({ url: '/services', label: 'Services', category: 'Index' });
-  links.push({ url: '/security', label: 'Security', category: 'Index' });
-  links.push({ url: '/brands', label: 'Brands', category: 'Index' });
-  links.push({ url: '/repairs', label: 'Repairs', category: 'Index' });
-  links.push({ url: '/industries', label: 'Industries', category: 'Index' });
-
-  SERVICES.forEach((service) => {
-    const serviceSlug = createSlug(service);
-    links.push({ url: `/security/${serviceSlug}`, label: `${service} (Cities)`, category: 'Security' });
-  });
-
-  // Brand and repair issue index pages
-  BRANDS.forEach((brand) => {
-    const brandSlug = createSlug(brand);
-    links.push({ url: `/brands/${brandSlug}`, label: `${brand} (Cities)`, category: 'Brands' });
-  });
-
-  REPAIR_ISSUES.forEach((issue) => {
-    links.push({ url: `/repairs/${issue}`, label: `${issue.replace(/-/g,' ')} (Cities)`, category: 'Repairs' });
-  });
-
-  INDUSTRIES.forEach((ind) => {
-    const indSlug = createSlug(ind);
-    links.push({ url: `/industries/${indSlug}`, label: `${ind} (Cities)`, category: 'Industries' });
-  });
 
   // 1. Static & City Pages
   CITIES.forEach((city) => {
     const citySlug = createSlug(city);
     links.push({ url: `/services/${citySlug}`, label: `Services in ${city}`, category: city });
-    SERVICES.forEach((service) => {
-      const serviceSlug = createSlug(service);
-      links.push({ url: `/security/${serviceSlug}/${citySlug}`, label: `${service} (Security) in ${city}`, category: city });
-    });
-
-    // Brand-city and repair-city pages
-    BRANDS.forEach((brand) => {
-      const brandSlug = createSlug(brand);
-      links.push({ url: `/brands/${brandSlug}/${citySlug}`, label: `${brand} in ${city}`, category: city });
-    });
-    REPAIR_ISSUES.forEach((issue) => {
-      links.push({ url: `/repairs/${issue}/${citySlug}`, label: `${issue.replace(/-/g,' ')} in ${city}`, category: city });
-    });
-    // Industry-city pages
-    INDUSTRIES.forEach((ind) => {
-      const indSlug = createSlug(ind);
-      links.push({ url: `/industries/${indSlug}/${citySlug}`, label: `${ind} in ${city}`, category: city });
-    });
 
     const localities = LOCALITIES[city] || [];
     localities.forEach((locality) => {
@@ -79,46 +28,7 @@ function generateAllLinks() {
       SERVICES.forEach((service) => {
         const serviceSlug = createSlug(service);
         links.push({ url: `/services/${citySlug}/${localitySlug}/${serviceSlug}`, label: `${service} in ${locality}`, category: city });
-        links.push({ url: `/security/${serviceSlug}/${citySlug}/${localitySlug}`, label: `${service} (Security) in ${locality}`, category: city });
       });
-
-      // already added above in service-first loop
-
-      BRANDS.forEach((brand) => {
-        const brandSlug = createSlug(brand);
-        links.push({
-          url: `/brands/${brandSlug}/${citySlug}/${localitySlug}`,
-          label: `${brand} in ${locality}`,
-          category: city
-        });
-      });
-
-      REPAIR_ISSUES.forEach((issue) => {
-        links.push({
-          url: `/repairs/${issue}/${citySlug}/${localitySlug}`,
-          label: `${issue.replace(/-/g,' ')} in ${locality}`,
-          category: city
-        });
-      });
-      // Industry-locality pages
-      INDUSTRIES.forEach((ind) => {
-        const indSlug = createSlug(ind);
-        links.push({
-          url: `/industries/${indSlug}/${citySlug}/${localitySlug}`,
-          label: `${ind} in ${locality}`,
-          category: city
-        });
-      });
-    });
-  });
-
-  // 2. Hyphen-based SEO Query Slugs (legacy/alternative flat routes)
-  const querySlugs = generateQuerySlugs();
-  querySlugs.forEach((slug) => {
-    links.push({
-      url: `/${slug}`,
-      label: slug,
-      category: 'SEO'
     });
   });
 
@@ -135,10 +45,9 @@ function generateAllLinks() {
 // }
 
 export const metadata: Metadata = {
-  title: 'CCTV Installation & Repair Services Sitemap — Delhi NCR',
-  description: 'Browse all CCTV installation, repair, access control, and video door phone pages across Delhi, Gurgaon, Noida, Ghaziabad, Faridabad, Greater Noida, Kurnool.',
-  keywords: ['CCTV installation','CCTV repair','access control','video door phone','Delhi','Gurgaon','Noida','Ghaziabad','Faridabad','Greater Noida','Kurnool'],
-  robots: 'index, follow',
+  title: 'Services HTML Sitemap — Delhi NCR',
+  description: 'Browse services pages across cities and localities.',
+  robots: 'noindex, follow',
   alternates: { canonical: 'https://www.camharbor.in/html-sitemap' },
 };
 
