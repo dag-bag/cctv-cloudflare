@@ -1,19 +1,19 @@
 /** @type {import('next-sitemap').IConfig} */
 
-const localitiesData = require('./src/data/localities.json');
+const localitiesData = require("./src/data/localities.json");
 
 // Replicate logic from src/lib/seo-data.ts
 const CITIES = [
-  'Delhi',
-  'Gurgaon',
-  'Noida',
-  'Greater Noida',
-  'Ghaziabad',
-  'Faridabad',
-  'Kurnool'
+  "Delhi",
+  "Gurgaon",
+  "Noida",
+  "Greater Noida",
+  "Ghaziabad",
+  "Faridabad",
+  "Kurnool",
 ];
 
- const SERVICES = [
+const SERVICES = [
   "Residential CCTV Installation",
   "Commercial CCTV Installation",
   "Industrial CCTV Installation",
@@ -221,71 +221,140 @@ const CITIES = [
   "Video Door Phone",
   "DVR Repair",
   "CCTV Recording Setup",
-  "Surveillance Storage"
+  "Surveillance Storage",
 ];
 
 const BRANDS = [
-  'Hikvision','CP Plus','Dahua','Honeywell','Bosch','Panasonic','Godrej','Samsung','Sony','Tiandy','Uniview','Ezviz'
+  "Hikvision",
+  "CP Plus",
+  "Dahua",
+  "Honeywell",
+  "Bosch",
+  "Panasonic",
+  "Godrej",
+  "Samsung",
+  "Sony",
+  "Tiandy",
+  "Uniview",
+  "Ezviz",
 ];
 
 const REPAIR_ISSUES = [
-  'camera-not-working','no-signal','blur-image','recording-issue','mobile-view-setup','dvr-hard-disk-replacement','password-reset','online-configuration','cable-repair','power-supply-repair'
+  "camera-not-working",
+  "no-signal",
+  "blur-image",
+  "recording-issue",
+  "mobile-view-setup",
+  "dvr-hard-disk-replacement",
+  "password-reset",
+  "online-configuration",
+  "cable-repair",
+  "power-supply-repair",
 ];
 
 const INDUSTRIES = [
-  'Hospitals & Clinics','Schools & Colleges','Restaurants & Cafes','Retail Stores','Warehouses & Manufacturing','Offices & Corporate','Hotels & Guesthouses','Construction Sites','Event Venues & Auditoriums','Housing Societies','Smart Homes','Temples & Religious Places','Transport Hubs','Banks & ATMs','Gyms & Fitness Centers','Parking Lots','Car Dealerships','Co-Working Spaces','Fuel Stations & Petrol Pumps','Salons & Spas','Coaching Centers','Markets & Street Food','IT Parks & Tech Hubs','Wedding Halls & Banquets','Pharmacies & Medical Stores','Jewelry Stores','E-commerce Warehouses'
+  "Hospitals & Clinics",
+  "Schools & Colleges",
+  "Restaurants & Cafes",
+  "Retail Stores",
+  "Warehouses & Manufacturing",
+  "Offices & Corporate",
+  "Hotels & Guesthouses",
+  "Construction Sites",
+  "Event Venues & Auditoriums",
+  "Housing Societies",
+  "Smart Homes",
+  "Temples & Religious Places",
+  "Transport Hubs",
+  "Banks & ATMs",
+  "Gyms & Fitness Centers",
+  "Parking Lots",
+  "Car Dealerships",
+  "Co-Working Spaces",
+  "Fuel Stations & Petrol Pumps",
+  "Salons & Spas",
+  "Coaching Centers",
+  "Markets & Street Food",
+  "IT Parks & Tech Hubs",
+  "Wedding Halls & Banquets",
+  "Pharmacies & Medical Stores",
+  "Jewelry Stores",
+  "E-commerce Warehouses",
 ];
 
 function createSlug(text) {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 module.exports = {
-  siteUrl: 'https://www.camharbor.in',
+  siteUrl: "https://www.camharbor.in",
   generateRobotsTxt: true,
   robotsTxtOptions: {
     policies: [
-      { userAgent: '*', allow: ['/services'] },
-      { userAgent: '*', disallow: ['/', '/api/', '/admin/', '/brands', '/brands/', '/brands/*', '/industries', '/industries/*', '/security', '/security/*', '/repairs', '/repairs/*', '/html-sitemap', '/html-sitemap/*', '/contact-us', '/privacy-policy'] },
+      { userAgent: "*", allow: ["/services"] },
+      {
+        userAgent: "*",
+        disallow: [
+          ,
+          "/api/",
+          "/admin/",
+          "/brands",
+          "/brands/",
+          "/brands/*",
+          "/industries",
+          "/industries/*",
+          "/security",
+          "/security/*",
+          "/repairs",
+          "/repairs/*",
+        ],
+      },
     ],
   },
   sitemapSize: 20000,
   exclude: [
-    '/server-sitemap.xml',
-    '/',
-    '/_not-found',
-    '/[slug]',
-    '/brands',
-    '/brands*',
-    '/industries',
-    '/industries*',
-    '/security',
-    '/security*',
-    '/repairs',
-    '/repairs*',
-    '/html-sitemap',
-    '/html-sitemap*',
-    '/contact-us',
-    '/privacy-policy',
+    "/server-sitemap.xml",
+    "/",
+    "/_not-found",
+    "/[slug]",
+    "/brands",
+    "/brands*",
+    "/industries",
+    "/industries*",
+    "/security",
+    "/security*",
+    "/repairs",
+    "/repairs*",
+    "/html-sitemap",
+    "/html-sitemap*",
+    "/contact-us",
+    "/privacy-policy",
   ],
   transform: async (config, path) => {
-    if (!path.startsWith('/services')) return null;
+    if (!path.startsWith("/services")) return null;
     return {
       loc: path,
-      changefreq: 'weekly',
+      changefreq: "weekly",
       priority: 0.7,
       lastmod: new Date().toISOString(),
     };
   },
   additionalPaths: async (config) => {
     const result = [];
-    result.push({ loc: `/services`, changefreq: 'weekly', priority: 0.8, lastmod: new Date().toISOString() });
+    result.push({
+      loc: `/services`,
+      changefreq: "weekly",
+      priority: 0.8,
+      lastmod: new Date().toISOString(),
+    });
     let cities = CITIES;
     try {
-      const res = await fetch('https://api.camharbor.in/api/cities', { headers: { accept: 'application/json' } });
+      const res = await fetch("https://api.camharbor.in/api/cities", {
+        headers: { accept: "application/json" },
+      });
       if (res.ok) {
         const json = await res.json();
         if (json && Array.isArray(json.data) && json.data.length > 0) {
@@ -297,13 +366,18 @@ module.exports = {
     }
     for (const city of cities) {
       const citySlug = createSlug(city);
-      result.push({ loc: `/services/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
+      result.push({
+        loc: `/services/${citySlug}`,
+        changefreq: "weekly",
+        priority: 0.9,
+        lastmod: new Date().toISOString(),
+      });
       const localities = localitiesData[city] || [];
       for (const locality of localities) {
         const localitySlug = createSlug(locality);
         result.push({
           loc: `/services/${citySlug}/${localitySlug}`,
-          changefreq: 'monthly',
+          changefreq: "monthly",
           priority: 0.7,
           lastmod: new Date().toISOString(),
         });
@@ -311,7 +385,7 @@ module.exports = {
           const serviceSlug = createSlug(service);
           result.push({
             loc: `/services/${citySlug}/${localitySlug}/${serviceSlug}`,
-            changefreq: 'monthly',
+            changefreq: "monthly",
             priority: 0.7,
             lastmod: new Date().toISOString(),
           });
@@ -320,4 +394,4 @@ module.exports = {
     }
     return result;
   },
-}
+};
