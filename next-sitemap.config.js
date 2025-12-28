@@ -328,10 +328,6 @@ module.exports = {
     "/security*",
     "/repairs",
     "/repairs*",
-    "/html-sitemap",
-    "/html-sitemap*",
-    "/contact-us",
-    "/privacy-policy",
   ],
   transform: async (config, path) => {
     if (!path.startsWith("/services")) return null;
