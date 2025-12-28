@@ -283,7 +283,19 @@ module.exports = {
   additionalPaths: async (config) => {
     const result = [];
     result.push({ loc: `/services`, changefreq: 'weekly', priority: 0.8, lastmod: new Date().toISOString() });
-    for (const city of CITIES) {
+    let cities = CITIES;
+    try {
+      const res = await fetch('https://api.camharbor.in/api/cities', { headers: { accept: 'application/json' } });
+      if (res.ok) {
+        const json = await res.json();
+        if (json && Array.isArray(json.data) && json.data.length > 0) {
+          cities = json.data.map((c) => c.name);
+        }
+      }
+    } catch (_) {
+      // Fallback to static CITIES
+    }
+    for (const city of cities) {
       const citySlug = createSlug(city);
       result.push({ loc: `/services/${citySlug}`, changefreq: 'weekly', priority: 0.9, lastmod: new Date().toISOString() });
       const localities = localitiesData[city] || [];

@@ -2,7 +2,6 @@ import React from "react";
 import { Metadata } from "next";
 import Link from "@/components/Link";
 import { permanentRedirect, notFound } from "next/navigation";
-import Image from "next/image";
 import {
   parseSlug,
   parseQuerySlug,

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from '@/components/Link';
 import { notFound } from 'next/navigation';
 import { CITIES, LOCALITIES, SERVICES, createSlug } from '../../../../lib/seo-data';

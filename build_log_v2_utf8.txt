@@ -1,0 +1,64 @@
+﻿node.exe :  ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ΓÜá Warning: N...not be correct.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ We detected multiple lockfiles and selected the directory of C:\Users\Dell\package-lock.json as the root 
+directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of 
+the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\Dell\Documents\GitHub\cloudflare-next-js-test\package-lock.json
+
+   Γû▓ Next.js 15.5.7
+
+Using vars defined in .dev.vars
+   Creating an optimized production build ...
+Using vars defined in .dev.vars
+Using vars defined in .dev.vars
+Using vars defined in .dev.vars
+ Γ£ô Compiled successfully in 29.1s
+   Linting and checking validity of types ...
+
+Failed to compile.
+
+./src/app/page.tsx
+3:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/services/[city]/page.tsx
+296:77  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/app/services/[city]/[locality]/page.tsx
+3:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/services/[city]/[locality]/[service]/page.tsx
+5:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/_brands/[brand]/[city]/[locality]/page.tsx
+4:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/_industries/[industry]/[city]/[locality]/page.tsx
+3:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/_repairs/[issue]/[city]/[locality]/page.tsx
+4:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/_[slug]/page.tsx
+5:8  Warning: 'Image' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/api.ts
+32:48  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+39:44  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/types/city.ts
+153:13  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/worker.js
+1:1  Warning: Assign object to a variable before exporting as module default  
+import/no-anonymous-default-export
+
+info  - Need to disable some ESLint rules? Learn more here: 
+https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules

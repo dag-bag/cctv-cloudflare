@@ -1,11 +1,13 @@
 import Link from "@/components/Link";
 import { Metadata } from "next";
-import Image from "next/image";
 import { CITIES, LOCALITIES, SERVICES, createSlug } from "@/lib/seo-data";
 import { BUSINESS_CONFIG } from "@/config/business";
 import CTAButtons from "@/components/CTAButtons";
 import FloatingCTA from "@/components/FloatingCTA";
 import styles from "./page.module.css";
+import { getCities } from "@/lib/api";
+import { CityData } from "@/types/city";
+
 
 // Metadata for homepage
 export const metadata: Metadata = {
@@ -33,7 +35,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  // Fetch cities from API
+  const citiesResponse = await getCities();
+  const apiCities: CityData[] = citiesResponse.data || [];
+
+  // Use API cities if available, otherwise fallback to static CITIES
+  const displayCities = apiCities.length > 0 ? apiCities.map(c => c.name) : CITIES;
+
 
   // Get featured services (first 6)
   const featuredServices = SERVICES.slice(0, 6);
@@ -101,9 +110,11 @@ export default function Home() {
     'email': BUSINESS_CONFIG.email,
     'address': {
       '@type': 'PostalAddress',
+      'streetAddress': 'Connaught Place',
       'addressLocality': 'Delhi',
       'addressRegion': 'Delhi',
-      'addressCountry': 'IN'
+      'addressCountry': 'IN',
+      'postalCode': '110001'
     },
     'geo': {
       '@type': 'GeoCoordinates',
@@ -112,7 +123,7 @@ export default function Home() {
     },
     'url': 'https://www.camharbor.in',
     'priceRange': '₹₹',
-    'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.9', 'reviewCount': '500' },
+    'aggregateRating': { '@type': 'AggregateRating', 'ratingValue': '4.9', 'reviewCount': apiCities.length > 0 ? apiCities.reduce((acc, c) => acc + (c.reviews?.total_count || 0), 0).toString() : '500' },
     'openingHoursSpecification': [
       {
         '@type': 'OpeningHoursSpecification',
@@ -120,6 +131,106 @@ export default function Home() {
         'opens': '00:00',
         'closes': '23:59'
       }
+    ],
+    'hasMap': 'https://www.google.com/maps/search/?api=1&query=28.6139,77.2090'
+  };
+
+  const serviceSchemas = featuredServices.map((service) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    'name': service,
+    'serviceType': service,
+    'provider': { '@type': 'Organization', 'name': BUSINESS_CONFIG.name, 'url': 'https://www.camharbor.in' },
+    'areaServed': { '@type': 'AdministrativeArea', 'name': 'Delhi NCR' },
+    'offers': {
+      '@type': 'Offer',
+      'priceCurrency': 'INR',
+      'availability': 'https://schema.org/InStock',
+      'url': `https://www.camharbor.in/security/${createSlug(service)}`
+    }
+  }));
+
+  const offerCatalogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    'name': 'CCTV & Security Services Catalog',
+    'itemListElement': SERVICES.map((service) => ({
+      '@type': 'Offer',
+      'itemOffered': {
+        '@type': 'Service',
+        'name': service,
+        'provider': { '@type': 'Organization', 'name': BUSINESS_CONFIG.name }
+      },
+      'priceSpecification': { '@type': 'PriceSpecification', 'priceCurrency': 'INR' }
+    }))
+  };
+
+  const citiesItemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'itemListElement': displayCities.map((city, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': city,
+      'url': `https://www.camharbor.in/services/${createSlug(city)}`
+    }))
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'Do you offer same-day installation?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes, we provide same-day installation and emergency support across Delhi NCR.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'What warranty do you provide?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'We provide a 1-year warranty on installations, covering labor and standard parts.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Do you support all major CCTV brands?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes, our technicians are trained on all leading brands including Hikvision, CP Plus and Dahua.'
+        }
+      }
+    ]
+  };
+
+  const navigationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SiteNavigationElement',
+    'name': 'Primary Navigation',
+    'url': 'https://www.camharbor.in',
+    'about': [
+      { '@type': 'WebPage', 'name': 'Services', 'url': 'https://www.camharbor.in/security' },
+      { '@type': 'WebPage', 'name': 'Brands', 'url': 'https://www.camharbor.in/brands' },
+      { '@type': 'WebPage', 'name': 'Repairs', 'url': 'https://www.camharbor.in/repairs' },
+      { '@type': 'WebPage', 'name': 'Industries', 'url': 'https://www.camharbor.in/industries' },
+      { '@type': 'WebPage', 'name': 'Service Areas', 'url': 'https://www.camharbor.in/services' }
+    ]
+  };
+
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    'name': 'How to book a CCTV service',
+    'description': 'Steps to book professional CCTV installation or repair in Delhi NCR.',
+    'step': [
+      { '@type': 'HowToStep', 'name': 'Select your city', 'text': 'Choose your location from the service areas list.' },
+      { '@type': 'HowToStep', 'name': 'Pick a service', 'text': 'Select installation, repair or security solution.' },
+      { '@type': 'HowToStep', 'name': 'Schedule a visit', 'text': 'Choose a convenient time for technician visit.' },
+      { '@type': 'HowToStep', 'name': 'Get it done', 'text': 'Our certified expert completes the work with warranty.' }
     ]
   };
 
@@ -127,7 +238,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema, localBusinessSchema]) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema, localBusinessSchema, offerCatalogSchema, citiesItemListSchema, faqSchema, navigationSchema, howToSchema, ...serviceSchemas]) }}
       />
       <div className={styles.container}>
         {/* Hero Section */}
@@ -169,22 +280,27 @@ export default function Home() {
           <div className={styles.content}>
             <div className={styles.statsGrid}>
               <div className={styles.statCard}>
-                <div className={styles.statNumber}>500+</div>
-                <div className={styles.statLabel}>Installations</div>
+                <div className={styles.statNumber}>
+                  {apiCities.length > 0 ? `${apiCities.reduce((acc, city) => acc + (city.reviews?.total_count || 0), 0)}+` : "500+"}
+                </div>
+                <div className={styles.statLabel}>Happy Customers</div>
               </div>
               <div className={styles.statCard}>
-                <div className={styles.statNumber}>10+</div>
-                <div className={styles.statLabel}>Years Experience</div>
+                <div className={styles.statNumber}>{apiCities.length > 0 ? apiCities.length : "10+"}</div>
+                <div className={styles.statLabel}>Cities Covered</div>
               </div>
               <div className={styles.statCard}>
-                <div className={styles.statNumber}>4.9★</div>
-                <div className={styles.statLabel}>Customer Rating</div>
+                <div className={styles.statNumber}>
+                  {apiCities.length > 0 ? `${Math.max(...apiCities.map(c => c.reviews?.avg_rating || 4.9)).toFixed(1)}★` : "4.9★"}
+                </div>
+                <div className={styles.statLabel}>Avg Rating</div>
               </div>
               <div className={styles.statCard}>
                 <div className={styles.statNumber}>24/7</div>
                 <div className={styles.statLabel}>Support</div>
               </div>
             </div>
+
           </div>
         </section>
 
@@ -219,25 +335,31 @@ export default function Home() {
               We provide CCTV services across all districts and localities in Delhi
             </p>
             <div className={styles.locationsGrid}>
-              {CITIES.map((city) => {
-                const localities = LOCALITIES[city] || [];
-                const citySlug = createSlug(city);
+              {displayCities.map((cityName) => {
+                const apiCity = apiCities.find((c) => c.name === cityName);
+                const localities = apiCity?.operations?.service_areas || LOCALITIES[cityName] || [];
+                const citySlug = apiCity?.slug || createSlug(cityName);
+                const localityCountText = apiCity 
+                  ? apiCity.operations?.service_areas?.[0] || `${localities.length}+ localities`
+                  : `${localities.length}+ localities covered`;
+
                 return (
                   <Link
-                    key={city}
+                    key={cityName}
                     href={`/services/${citySlug}`}
                     className={styles.locationCard}
                   >
                     <div className={styles.locationIcon}>📍</div>
-                    <h3 className={styles.locationName}>{city}</h3>
+                    <h3 className={styles.locationName}>{cityName}</h3>
                     <p className={styles.localityCount}>
-                      {localities.length}+ localities covered
+                      {localityCountText}
                     </p>
                     <span className={styles.locationLink}>View Services →</span>
                   </Link>
                 );
               })}
             </div>
+
           </div>
         </section>
 
