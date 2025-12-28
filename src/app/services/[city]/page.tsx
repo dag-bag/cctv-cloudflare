@@ -161,40 +161,57 @@ export default async function CityPage({ params }: Props) {
         </div>
       </nav>
 
+      {/* Sticky Quick Nav */}
+        <nav className={styles.stickyNav}>
+            <ul className={styles.subNavList}>
+                <li><a href="#localities" className={styles.navItem}>Localities</a></li>
+                {apiCity && (
+                   <>
+                <li><a href="#climate" className={styles.navItem}>Climate</a></li>
+                <li><a href="#infrastructure" className={styles.navItem}>Infrastructure</a></li>
+                <li><a href="#reviews" className={styles.navItem}>Reviews</a></li>
+                <li><a href="#why-us" className={styles.navItem}>Why Us</a></li>
+                <li><a href="#security" className={styles.navItem}>Security Insights</a></li>
+                   </> 
+                )}
+            </ul>
+        </nav>
+
       <main className={styles.main}>
         <div className={styles.contentSection} style={{ width: "100%" }}>
-          <section>
+          <section id="localities">
             <h2 className={styles.sectionTitle}>
               Select Your Locality in {city}
             </h2>
-            <div className={styles.featuresGrid}>
-              {originalLocalities.map((locality, index) => {
-                const localitySlug = createSlug(locality);
-                return (
-                  <Link
-                    key={index}
-                    href={`/services/${citySlug}/${localitySlug}`}
-                    className={styles.featureCard}
-                    aria-label={`Open ${locality} services in ${city}`}
-                    style={{
-                      textDecoration: "none",
-                      color: "inherit",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span className={styles.checkIcon}>📍</span>
-                    <span className={styles.featureText}>{locality}</span>
-                  </Link>
-                );
-              })}
+            <div className={styles.localitiesContainer}>
+                <div className={styles.featuresGrid}>
+                {originalLocalities.map((locality, index) => {
+                    const localitySlug = createSlug(locality);
+                    return (
+                    <Link
+                        key={index}
+                        href={`/services/${citySlug}/${localitySlug}`}
+                        className={styles.featureCard}
+                        aria-label={`Open ${locality} services in ${city}`}
+                        style={{
+                        textDecoration: "none",
+                        color: "inherit",
+                        cursor: "pointer",
+                        }}
+                    >
+                        <span className={styles.checkIcon}>📍</span>
+                        <span className={styles.featureText}>{locality}</span>
+                    </Link>
+                    );
+                })}
+                </div>
             </div>
+            {apiCity && (
+                <div className={styles.text} style={{ marginTop: "1rem", textAlign: "center" }}>
+                <p><strong>{apiLocalitiesCount}</strong> covered across {city}</p>
+                </div>
+            )}
           </section>
-
-          {apiCity && (
-            <div className={styles.text} style={{ marginTop: "1rem", textAlign: "center" }}>
-              <p><strong>{apiLocalitiesCount}</strong> covered across {city}</p>
-            </div>
-          )}
 
 
           <section style={{ marginTop: "4rem" }}>
@@ -235,11 +252,11 @@ export default async function CityPage({ params }: Props) {
           {apiCity && (
             <>
               {/* Climate & Environment Details */}
-              <section style={{ marginTop: "4rem" }}>
+              <section id="climate" style={{ marginTop: "4rem" }}>
                 <h2 className={styles.sectionTitle}>Climate & Environmental Insights</h2>
                 <div className={styles.featuresGrid}>
                   <div className={styles.featureCard} style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--primary-color)' }}>Climate Profile</h3>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#10b981' }}>Climate Profile</h3>
                     <p><strong>Type:</strong> {apiCity.environment.climate.type}</p>
                     <p><strong>Summer Temp:</strong> {apiCity.environment.climate.summer_temp_c}°C</p>
                     <p><strong>Winter Temp:</strong> {apiCity.environment.climate.winter_temp_c}°C</p>
@@ -247,7 +264,7 @@ export default async function CityPage({ params }: Props) {
                     <p><strong>Annual Rainfall:</strong> {apiCity.environment.climate.annual_rainfall_mm}mm</p>
                   </div>
                   <div className={styles.featureCard} style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--primary-color)' }}>Water & Resources</h3>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#3b82f6' }}>Water & Resources</h3>
                     <p><strong>Source:</strong> {apiCity.environment.water.source.join(", ")}</p>
                     <p><strong>Availability:</strong> {apiCity.environment.water.availability}</p>
                     <p><strong>Quality:</strong> {apiCity.environment.water.quality_rating}</p>
@@ -258,18 +275,18 @@ export default async function CityPage({ params }: Props) {
               </section>
 
               {/* Infrastructure & Living Costs */}
-              <section style={{ marginTop: "4rem" }}>
+              <section id="infrastructure" style={{ marginTop: "4rem" }}>
                 <h2 className={styles.sectionTitle}>Infrastructure & Living Costs</h2>
                 <div className={styles.featuresGrid}>
                   <div className={styles.featureCard} style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--primary-color)' }}>Internet & Tech</h3>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#f59e0b' }}>Internet & Tech</h3>
                     <p><strong>Providers:</strong> {apiCity.infrastructure.internet.fiber_providers.join(", ")}</p>
                     <p><strong>Avg Speed:</strong> {apiCity.infrastructure.internet.avg_speed_mbps} Mbps</p>
                     <p><strong>5G Status:</strong> {apiCity.infrastructure.internet["5g_available"] ? "Available" : "Rolling out"}</p>
                     <p><strong>4G Coverage:</strong> {apiCity.infrastructure.internet["4g_coverage"]}</p>
                   </div>
                   <div className={styles.featureCard} style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '1.5rem' }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: 'var(--primary-color)' }}>Average Monthly Rents</h3>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', color: '#8b5cf6' }}>Average Monthly Rents</h3>
                     <p><strong>1 BHK:</strong> ₹{apiCity.infrastructure.housing.avg_rent_1bhk.toLocaleString()}</p>
                     <p><strong>2 BHK:</strong> ₹{apiCity.infrastructure.housing.avg_rent_2bhk.toLocaleString()}</p>
                     <p><strong>3 BHK:</strong> ₹{apiCity.infrastructure.housing.avg_rent_3bhk.toLocaleString()}</p>
@@ -279,15 +296,15 @@ export default async function CityPage({ params }: Props) {
               </section>
 
               {/* Reviews & Satisfaction */}
-              <section style={{ marginTop: "4rem" }}>
+              <section id="reviews" style={{ marginTop: "4rem" }}>
                 <h2 className={styles.sectionTitle}>Customer Reviews & Satisfaction</h2>
                 <div className={styles.featuresGrid}>
                   <div className={styles.featureCard} style={{ flexDirection: 'column', alignItems: 'center', padding: '2rem' }}>
-                    <div style={{ fontSize: '3rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>{apiCity.reviews.avg_rating}</div>
+                    <div style={{ fontSize: '3rem', fontWeight: 'bold', color: '#fbbf24' }}>{apiCity.reviews.avg_rating}</div>
                     <div style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>Average Rating</div>
                     <div style={{ display: 'flex', gap: '2px', marginBottom: '1rem' }}>
                       {[1, 2, 3, 4, 5].map((s) => (
-                        <span key={s} style={{ color: s <= Math.round(apiCity.reviews.avg_rating) ? '#fbbf24' : '#d1d5db' }}>★</span>
+                        <span key={s} style={{ color: s <= Math.round(apiCity.reviews.avg_rating) ? '#fbbf24' : '#d1d5db', fontSize: '1.5rem' }}>★</span>
                       ))}
                     </div>
                     <p style={{ opacity: 0.7 }}>Based on {apiCity.reviews.total_count.toLocaleString()} reviews</p>
@@ -301,7 +318,7 @@ export default async function CityPage({ params }: Props) {
                         <div key={rating} style={{ display: 'flex', alignItems: 'center', width: '100%', gap: '10px', marginBottom: '8px' }}>
                           <span style={{ width: '20px' }}>{rating}</span>
                           <div style={{ flex: 1, height: '8px', background: 'rgba(255,255,255,0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-                            <div style={{ width: `${percentage}%`, height: '100%', background: 'var(--primary-color)' }}></div>
+                            <div style={{ width: `${percentage}%`, height: '100%', background: '#fbbf24' }}></div>
                           </div>
                           <span style={{ width: '40px', fontSize: '0.8rem', opacity: 0.6 }}>{count}</span>
                         </div>
@@ -315,7 +332,7 @@ export default async function CityPage({ params }: Props) {
 
 
           {/* Why Choose Us Section */}
-          <section style={{ marginTop: "4rem" }}>
+          <section id="why-us" style={{ marginTop: "4rem" }}>
             <h2 className={styles.sectionTitle}>
               Why Choose CamHarbor in {city}?
             </h2>
@@ -427,7 +444,7 @@ export default async function CityPage({ params }: Props) {
               </section>
 
               {/* Security Insights */}
-              <section style={{ marginTop: "4rem" }}>
+              <section id="security" style={{ marginTop: "4rem" }}>
                 <h2 className={styles.sectionTitle}>Security Insights</h2>
                 <div className={styles.featuresGrid}>
                   <div className={styles.featureCard}>
@@ -456,7 +473,7 @@ export default async function CityPage({ params }: Props) {
                   <div className={styles.featuresGrid}>
                     {apiCity.zones.map((zone) => (
                       <div key={zone.id} className={styles.featureCard} style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '1.5rem' }}>
-                        <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: 'var(--primary-color)' }}>{zone.name}</h3>
+                        <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#10b981' }}>{zone.name}</h3>
                         <p style={{ fontSize: '0.9rem', marginBottom: '1rem', opacity: 0.8 }}>{zone.description}</p>
                         <div style={{ fontSize: '0.85rem' }}>
                           <p><strong>CCTV Demand:</strong> {zone.cctv_demand}</p>
@@ -486,6 +503,7 @@ export default async function CityPage({ params }: Props) {
                   {apiCity.geo.coordinates && (
                     <div className={styles.featureCard} style={{ padding: 0, overflow: 'hidden', height: '300px' }}>
                       <iframe
+                        title={`Map of CamHarbor office in ${city}`}
                         width="100%"
                         height="100%"
                         style={{ border: 0 }}
@@ -500,8 +518,6 @@ export default async function CityPage({ params }: Props) {
               </section>
             </>
           )}
-
-
 
         </div>
       </main>
@@ -542,6 +558,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     apiCity?.seo?.og_image && !apiCity.seo.og_image.includes("example.com")
       ? apiCity.seo.og_image
       : "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=2070&auto=format&fit=crop";
+    
+  // Use canonical URL from API or fallback to current generated path
+  const canonicalUrl = apiCity?.seo?.canonical_url || `https://www.camharbor.in/services/${citySlug}`;
 
   return {
     title,
@@ -551,13 +570,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       type: "website",
-      url: `https://www.camharbor.in/services/${citySlug}`,
+      url: canonicalUrl,
       siteName: "CamHarbor",
       locale: "en_IN",
       images: [{ url: ogImage }],
     },
     alternates: {
-      canonical: `https://www.camharbor.in/services/${citySlug}`,
+      canonical: canonicalUrl,
     },
   };
 }

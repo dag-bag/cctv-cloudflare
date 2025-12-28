@@ -1,4 +1,5 @@
 import { CitiesResponse, SingleCityResponse } from "@/types/city";
+import SAMPLE_DELHI_DATA from "./data/sample-city-data.json";
 
 const API_BASE_URL = "https://api.camharbor.in/api";
 
@@ -23,6 +24,11 @@ export async function getCities(): Promise<CitiesResponse> {
 }
 
 export async function getCityBySlug(slug: string): Promise<SingleCityResponse> {
+  // Temporary mock for Delhi to support development with new rich schema
+  if (slug === 'delhi') {
+    return { success: true, data: SAMPLE_DELHI_DATA as unknown as import("@/types/city").CityData };
+  }
+
   try {
     const response = await fetch(`${API_BASE_URL}/cities/${slug}`, {
       next: { revalidate: 3600 }
