@@ -4,7 +4,6 @@ Allow: /services
 
 # *
 User-agent: *
-Disallow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /brands
@@ -16,10 +15,6 @@ Disallow: /security
 Disallow: /security/*
 Disallow: /repairs
 Disallow: /repairs/*
-Disallow: /html-sitemap
-Disallow: /html-sitemap/*
-Disallow: /contact-us
-Disallow: /privacy-policy
 
 # Host
 Host: https://www.camharbor.in
